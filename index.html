@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart QR Review</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #0ea5e9;
+      --bg-a: #eef2ff;
+      --bg-b: #f8fafc;
+      --card: rgba(255, 255, 255, 0.95);
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --star-off: #cbd5e1;
+      --star-on: #f59e0b;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #dbeafe 0%, transparent 45%),
+                  radial-gradient(circle at bottom right, #e0f2fe 0%, transparent 45%),
+                  linear-gradient(135deg, var(--bg-a), var(--bg-b));
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 26px;
+      padding: 30px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .setup-card-wide {
+      max-width: 510px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .place-name {
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .star {
+      font-size: 2.85rem;
+      color: var(--star-off);
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.16s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .star:hover,
+    .star.active {
+      color: var(--star-on);
+      transform: scale(1.14);
+    }
+
+    .rating-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 22px;
+      margin-bottom: 16px;
+    }
+
+    .review-box {
+      display: none;
+      text-align: left;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .review-box.show {
+      display: block;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .length-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toggle-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .pill-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 11px;
+      border-radius: 10px;
+    }
+
+    .pill-btn:hover {
+      background: #e2e8f0;
+    }
+
+    textarea, input, select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    textarea {
+      height: 122px;
+      line-height: 1.5;
+      resize: none;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-secondary {
+      background: #0f172a;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      margin-top: 8px;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .steps {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Setup Panel */
+    .setup-panel {
+      display: none;
+      text-align: left;
+    }
+
+    .setup-panel.show {
+      display: block;
+    }
+
+    .setup-panel label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .upload-box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      background: #f8fafc;
+      margin-bottom: 14px;
+      cursor: pointer;
+      display: block;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .upload-box:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .upload-preview {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      margin: 0 auto 6px;
+      display: none;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .poster-wrap {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .poster-wrap.show {
+      display: block;
+    }
+
+    .standee-card {
+      background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2);
+    }
+
+    .standee-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      margin: 0 auto 10px;
+      display: none;
+      background: #fff;
+    }
+
+    .standee-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .standee-sub {
+      font-size: 0.85rem;
+      opacity: 0.88;
+      margin-bottom: 14px;
+    }
+
+    .standee-stars {
+      color: #fbbf24;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .standee-qr-bg {
+      background: #fff;
+      display: inline-block;
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    .standee-qr-bg img {
+      width: 190px;
+      height: 190px;
+      display: block;
+    }
+
+    .standee-cta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .qr-link {
+      font-size: 0.76rem;
+      color: var(--primary);
+      word-break: break-all;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 9px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      body { background: #fff !important; padding: 0; }
+      .card { box-shadow: none; border: none; max-width: 100%; padding: 0; }
+      #setupForm, .qr-link, .no-print { display: none !important; }
+      .poster-wrap { border: none; margin: 0; padding: 0; }
+      .standee-card { box-shadow: none; margin: 20px auto; max-width: 360px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="mainCard">
+    <!-- CUSTOMER REVIEW VIEW -->
+    <div id="reviewView">
+      <div class="badge">SMART QR REVIEW</div>
+      <div class="place-name" id="placeName">Jyotiba Phule Statue Bharveli</div>
+      <p class="subtitle">Tap a star to auto-write your review</p>
+
+      <div class="stars" id="starContainer">
+        <span class="star" data-value="1">★</span>
+        <span class="star" data-value="2">★</span>
+        <span class="star" data-value="3">★</span>
+        <span class="star" data-value="4">★</span>
+        <span class="star" data-value="5">★</span>
+      </div>
+
+      <div class="rating-label" id="ratingLabel"></div>
+
+      <div class="review-box" id="reviewBox">
+        <div class="controls-row">
+          <div class="length-toggle">
+            <button class="toggle-btn active" id="detailedBtn" type="button">Detailed</button>
+            <button class="toggle-btn" id="shortBtn" type="button">Short</button>
+          </div>
+          <button class="pill-btn" id="regenBtn" type="button">↻ New review</button>
+        </div>
+
+        <textarea id="reviewText" placeholder="Your review will appear here..."></textarea>
+
+        <button class="btn" id="submitBtn" type="button">
+          Copy &amp; Open Google Maps →
+        </button>
+
+        <div class="status-banner" id="statusBanner">
+          ✓ Review copied! Opening Google Maps...<br />
+          Tap <b>Reviews → Paste → Post</b>.
+        </div>
+
+        <div class="steps">
+          1. Tap button above (review auto-copies) • 2. Paste in Google Maps &amp; Post
+        </div>
+      </div>
+    </div>
+
+    <!-- LINK-ONLY SHOP QR GENERATOR VIEW (?setup=1) -->
+    <div class="setup-panel" id="setupView">
+      <div id="setupForm">
+        <div style="text-align:center;">
+          <div class="badge">SMART AUTO-DETECT</div>
+          <div class="place-name" style="margin-bottom:6px;">Paste Google Maps Link</div>
+          <p class="subtitle" style="margin-bottom:18px;">Paste a Google Maps link—name &amp; category auto-detect with zero server storage.</p>
+        </div>
+
+        <label for="shopUrlInput">Google Maps Link *</label>
+        <input type="url" id="shopUrlInput" placeholder="https://www.google.com/maps/place/... or https://maps.app.goo.gl/..." />
+
+        <label for="shopNameInput">Detected Shop / Place Name (editable)</label>
+        <input type="text" id="shopNameInput" placeholder="Auto-filled from full Maps URL, or type here" />
+
+        <label for="shopTypeInput">Detected Category (editable)</label>
+        <select id="shopTypeInput">
+          <option value="shop">Retail / General Shop</option>
+          <option value="cafe">Cafe / Restaurant / Bakery</option>
+          <option value="service">Professional Service / Office / Agency</option>
+          <option value="health">Hospital / Clinic / Pharmacy / Dental</option>
+          <option value="beauty">Salon / Spa / Parlour / Gym</option>
+          <option value="auto">Auto / Garage / Showroom / Car Wash</option>
+          <option value="education">School / College / Coaching / Academy</option>
+          <option value="place">Public Landmark / Statue / Temple</option>
+        </select>
+
+        <label>Shop Logo / Photo (optional — poster only, never uploaded)</label>
+        <label class="upload-box" for="logoFileInput">
+          <img id="uploadPreview" class="upload-preview" alt="Preview" />
+          <div id="uploadLabel" style="font-size:0.84rem; color:#475569; font-weight:600;">
+            Click to add logo or shop photo (PNG/JPG)
+          </div>
+          <input type="file" id="logoFileInput" accept="image/*" />
+        </label>
+
+        <button class="btn" id="genQrBtn" type="button">Generate Smart QR Poster</button>
+      </div>
+
+      <div class="poster-wrap" id="posterWrap">
+        <div class="standee-card">
+          <img id="standeeLogo" class="standee-logo" alt="Shop Logo" />
+          <div class="standee-name" id="standeeName"></div>
+          <div class="standee-sub">Scan to leave us a quick Google review</div>
+          <div class="standee-stars">★★★★★</div>
+          <div class="standee-qr-bg">
+            <img id="qrImg" alt="Shop QR Code" />
+          </div>
+          <div class="standee-cta">Scan with phone camera</div>
+        </div>
+
+        <div class="qr-link" id="qrLinkText"></div>
+
+        <button class="pill-btn no-print" id="copyLinkBtn" type="button" style="width:100%; padding:11px; margin-bottom:8px;">
+          Copy Customer Review Link
+        </button>
+        <button class="btn btn-secondary no-print" type="button" onclick="window.print()">
+          🖨 Print / Save Poster as PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const TEMPLATES = {
+      shop: {
+        detailed: {
+          5: [
+            "Exceptional quality and genuinely helpful staff! The shop is well-organized, pricing is fair, and the entire experience was smooth from start to finish. Highly recommended.",
+            "One of the best shops in the area. Great product selection, polite customer service, and honest pricing. I will definitely be returning.",
+            "Had a wonderful shopping experience here. The team takes time to understand what you need and ensures you get the best value."
+          ],
+          4: [
+            "Very good shopping experience overall. Friendly staff, quality products, and reasonable prices. Definitely worth visiting again.",
+            "Nice variety and prompt service from the team. The store is clean and well-maintained."
+          ],
+          3: ["Decent shop with okay variety and standard pricing. Staff were polite, though checkout speed could be improved slightly."],
+          2: ["My visit was below expectations. Product availability and staff responsiveness could use noticeable improvement."],
+          1: ["Disappointed with my visit today. Customer service and overall coordination need significant improvement."]
+        },
+        short: {
+          5: ["Great quality, fair prices, and very helpful staff!", "Excellent shop—highly recommended!"],
+          4: ["Good products and friendly service. Worth visiting.", "Nice variety and smooth shopping experience."],
+          3: ["Decent shop, okay variety and pricing."],
+          2: ["Below expectations. Service needs improvement."],
+          1: ["Not satisfied with the experience today."]
+        }
+      },
+      cafe: {
+        detailed: {
+          5: [
+            "Amazing taste, fresh ingredients, and a warm, welcoming atmosphere! The staff are attentive and service is quick. Definitely a must-visit spot.",
+            "Loved everything we ordered—delicious flavors, generous portions, and very clean seating. Great value for money.",
+            "Fantastic dining experience! Polite team, prompt service, and consistently tasty food."
+          ],
+          4: [
+            "Really good food and a pleasant ambience. Staff were courteous and service was prompt.",
+            "Tasty menu options and neat presentation. A minor wait, but the quality made up for it."
+          ],
+          3: ["Decent food and comfortable seating. Works well for a quick casual stop."],
+          2: ["Expected better flavor and quicker service. Hope the kitchen consistency improves."],
+          1: ["Disappointed with the food quality and service today. Needs better attention to detail."]
+        },
+        short: {
+          5: ["Delicious food, great vibe, and quick service!", "Loved the taste and hospitality—must visit!"],
+          4: ["Good food and nice ambience. Would visit again.", "Tasty dishes and polite staff."],
+          3: ["Okay food, good for a quick stop."],
+          2: ["Food and service could be better."],
+          1: ["Not satisfied with the food or service."]
+        }
+      },
+      service: {
+        detailed: {
+          5: [
+            "Truly professional, transparent, and timely service. The team handled everything smoothly and explained every step clearly. Highly recommend!",
+            "Outstanding experience! Polite staff, quick turnaround, and genuine care for customer satisfaction.",
+            "Reliable and hassle-free process from start to finish. Very impressed with the professionalism."
+          ],
+          4: ["Very good service overall. Professional staff and smooth coordination. Would happily recommend them."],
+          3: ["Satisfactory service overall. The work got done as promised, though turnaround time can be improved."],
+          2: ["Service was slower than expected and communication could have been clearer."],
+          1: ["Unsatisfactory service experience. Better professionalism, timeliness, and support are needed."]
+        },
+        short: {
+          5: ["Very professional, quick, and reliable service!", "Smooth process and polite team—highly recommended!"],
+          4: ["Good service and helpful staff.", "Reliable and smooth experience overall."],
+          3: ["Decent service, turnaround could be faster."],
+          2: ["Slower than expected. Needs better coordination."],
+          1: ["Unsatisfactory service experience."]
+        }
+      },
+      health: {
+        detailed: {
+          5: [
+            "Very clean, well-managed, and compassionate care. The staff listened patiently, explained everything clearly, and made the entire visit comfortable. Highly recommended.",
+            "Prompt attention, professional doctors and staff, and hygienic surroundings. Truly trustworthy care for patients and families."
+          ],
+          4: ["Good medical care and courteous staff. Clean facility, just a slight wait during busy hours."],
+          3: ["Satisfactory visit overall. Staff were polite, though waiting time and coordination could be smoother."],
+          2: ["The wait was longer than expected and communication regarding appointments needs improvement."],
+          1: ["Disappointed with the overall management and responsiveness during my visit."]
+        },
+        short: {
+          5: ["Clean, caring, and very professional service!", "Prompt attention and polite staff—highly recommended!"],
+          4: ["Good care and hygienic facility.", "Courteous staff and smooth visit."],
+          3: ["Decent visit, minor waiting time."],
+          2: ["Long wait and needs better coordination."],
+          1: ["Not satisfied with the experience."]
+        }
+      },
+      beauty: {
+        detailed: {
+          5: [
+            "Loved the experience! Clean, hygienic setup, skilled staff, and great attention to detail. I felt very comfortable and left completely satisfied.",
+            "Fantastic ambiance and very professional team. They listen carefully to what you want and deliver great results every time."
+          ],
+          4: ["Very good service and polite staff. Clean environment and reasonable pricing."],
+          3: ["Decent service overall. Results were okay, though appointment timing could be improved."],
+          2: ["Expected better attention to detail and smoother service during my visit."],
+          1: ["Not satisfied with the service quality today. Needs improvement."]
+        },
+        short: {
+          5: ["Clean, skilled staff, and great results!", "Wonderful experience—will visit again!"],
+          4: ["Good service and hygienic setup.", "Polite staff and nice ambiance."],
+          3: ["Okay service, timing could be better."],
+          2: ["Below expectations today."],
+          1: ["Not satisfied with the service."]
+        }
+      },
+      auto: {
+        detailed: {
+          5: [
+            "Honest pricing, skilled technicians, and very timely delivery. They explained the work clearly and returned the vehicle in great condition. Highly recommended!",
+            "Smooth and transparent experience from start to finish. Polite staff and reliable workmanship."
+          ],
+          4: ["Good service and knowledgeable team. Fair pricing with a minor delay in delivery."],
+          3: ["Decent service overall. The basic work was done properly, though turnaround time could be quicker."],
+          2: ["Work took longer than promised and communication could be clearer."],
+          1: ["Not satisfied with the service quality or transparency. Needs improvement."]
+        },
+        short: {
+          5: ["Honest pricing, skilled team, and timely delivery!", "Reliable workmanship—highly recommended!"],
+          4: ["Good service and knowledgeable staff.", "Fair pricing and smooth experience."],
+          3: ["Decent work, delivery could be faster."],
+          2: ["Took longer than expected."],
+          1: ["Unsatisfactory service experience."]
+        }
+      },
+      education: {
+        detailed: {
+          5: [
+            "Supportive faculty, strong focus on fundamentals, and a very positive learning environment. A great place for students to grow with confidence.",
+            "Well-organized institution with dedicated teachers and clear guidance. Truly appreciates student development and discipline."
+          ],
+          4: ["Good teaching quality and helpful staff. Positive atmosphere for learning."],
+          3: ["Decent institute overall. Teaching is fine, though administrative communication could be faster."],
+          2: ["Expected better guidance and more timely updates for students and parents."],
+          1: ["Needs significant improvement in coordination and student support."]
+        },
+        short: {
+          5: ["Supportive teachers and great learning environment!", "Well-organized and dedicated faculty!"],
+          4: ["Good teaching and positive atmosphere.", "Helpful staff and solid guidance."],
+          3: ["Decent overall, communication can improve."],
+          2: ["Needs better coordination and guidance."],
+          1: ["Not satisfied with the overall support."]
+        }
+      },
+      place: {
+        detailed: {
+          5: [
+            "A beautifully maintained and deeply inspiring landmark. The surroundings are clean, peaceful, and welcoming—a proud symbol for the local community.",
+            "Well-preserved and thoughtfully cared for. Easy to locate, neat, and offers a calm atmosphere for visitors of all ages."
+          ],
+          4: ["Nice, clean, and respected landmark with easy access. Good spot to visit and appreciate local heritage."],
+          3: ["Meaningful landmark worth visiting, though the surrounding area could benefit from more regular cleaning."],
+          2: ["An important landmark for the community, but cleanliness and maintenance around the site currently need attention."],
+          1: ["The surroundings are not being properly maintained right now. Regular cleaning and better care are needed."]
+        },
+        short: {
+          5: ["Clean, peaceful, and well-maintained landmark!", "Inspiring local spot—definitely worth visiting!"],
+          4: ["Nice, clean place and easy to locate.", "Well-kept landmark with calm surroundings."],
+          3: ["Good landmark, needs more regular cleaning."],
+          2: ["Important spot, needs better maintenance."],
+          1: ["Surrounding area needs urgent cleaning."]
+        }
+      }
+    };
+
+    const LABELS = {
+      1: "Needs Attention",
+      2: "Fair",
+      3: "Okay",
+      4: "Good",
+      5: "Excellent!"
+    };
+
+    if (params.get("setup") === "1") {
+      document.getElementById("mainCard").classList.add("setup-card-wide");
+      document.getElementById("reviewView").style.display = "none";
+      document.getElementById("setupView").classList.add("show");
+
+      const shopUrlInput = document.getElementById("shopUrlInput");
+      const shopNameInput = document.getElementById("shopNameInput");
+      const shopTypeInput = document.getElementById("shopTypeInput");
+      const logoFileInput = document.getElementById("logoFileInput");
+      const uploadPreview = document.getElementById("uploadPreview");
+      const uploadLabel = document.getElementById("uploadLabel");
+      const standeeLogo = document.getElementById("standeeLogo");
+      const genQrBtn = document.getElementById("genQrBtn");
+      const posterWrap = document.getElementById("posterWrap");
+      const qrImg = document.getElementById("qrImg");
+      const qrLinkText = document.getElementById("qrLinkText");
+      const copyLinkBtn = document.getElementById("copyLinkBtn");
+
+      let tempLogoDataUrl = "";
+
+      function detectCategory(text) {
+        const t = text.toLowerCase();
+        if (/cafe|coffee|restaurant|bakery|hotel|dhaba|pizza|burger|tea|sweets|food|kitchen|biryani|bistro/.test(t)) return "cafe";
+        if (/hospital|clinic|dental|pharmacy|medical|chemist|lab|diagnostic|doctor|nursing|health/.test(t)) return "health";
+        if (/salon|spa|parlour|barber|beauty|makeup|gym|fitness|yoga|wellness/.test(t)) return "beauty";
+        if (/auto|garage|car|bike|motor|tyre|showroom|service center|wash|mechanic/.test(t)) return "auto";
+        if (/school|college|academy|coaching|classes|tuition|institute|university|library/.test(t)) return "education";
+        if (/agency|consult|bank|office|repair|studio|software|it|digital|ca |lawyer|insurance|service/.test(t)) return "service";
+        if (/statue|temple|mandir|mosque|masjid|church|gurudwara|park|garden|monument|memorial|chowk|square|lake|fort|landmark/.test(t)) return "place";
+        return "shop";
+      }
+
+      function extractNameFromMapsUrl(url) {
+        try {
+          const match = url.match(/\/place\/([^/@?]+)/i);
+          if (match && match[1]) return decodeURIComponent(match[1].replace(/\+/g, " ")).trim();
+        } catch (e) {}
+        return "";
+      }
+
+      shopUrlInput.addEventListener("input", () => {
+        const extracted = extractNameFromMapsUrl(shopUrlInput.value.trim());
+        if (extracted) {
+          shopNameInput.value = extracted;
+          shopTypeInput.value = detectCategory(extracted);
+        }
+      });
+
+      shopNameInput.addEventListener("input", () => {
+        const name = shopNameInput.value.trim();
+        if (name.length > 2) shopTypeInput.value = detectCategory(name);
+      });
+
+      logoFileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          tempLogoDataUrl = ev.target.result;
+          uploadPreview.src = tempLogoDataUrl;
+          uploadPreview.style.display = "block";
+          uploadLabel.textContent = `Selected: ${file.name}`;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      genQrBtn.addEventListener("click", () => {
+        const url = shopUrlInput.value.trim();
+        const name = shopNameInput.value.trim() || extractNameFromMapsUrl(url) || "Our Place";
+        const type = shopTypeInput.value;
+
+        if (!url) {
+          alert("Please paste a Google Maps link.");
+          return;
+        }
+
+        const baseUrl = window.location.origin + window.location.pathname;
+        const finalUrl = `${baseUrl}?name=${encodeURIComponent(name)}&url=${encodeURIComponent(url)}&type=${encodeURIComponent(type)}`;
+
+        document.getElementById("standeeName").textContent = name;
+        if (tempLogoDataUrl) {
+          standeeLogo.src = tempLogoDataUrl;
+          standeeLogo.style.display = "block";
+        } else {
+          standeeLogo.style.display = "none";
+        }
+
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(finalUrl)}`;
+        qrLinkText.textContent = finalUrl;
+        posterWrap.classList.add("show");
+      });
+
+      copyLinkBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(qrLinkText.textContent);
+          copyLinkBtn.textContent = "✓ Link Copied!";
+          setTimeout(() => (copyLinkBtn.textContent = "Copy Customer Review Link"), 1600);
+        } catch (e) {}
+      });
+    } else {
+      const placeName = params.get("name") || "Jyotiba Phule Statue Bharveli";
+      const mapsUrl = params.get("url") || "https://maps.app.goo.gl/oJhk1H7QghEa3rxN8?g_st=ic";
+      const category = TEMPLATES[params.get("type")] ? params.get("type") : "place";
+
+      document.title = `Review – ${placeName}`;
+      document.getElementById("placeName").textContent = placeName;
+
+      const stars = document.querySelectorAll(".star");
+      const ratingLabel = document.getElementById("ratingLabel");
+      const reviewBox = document.getElementById("reviewBox");
+      const reviewText = document.getElementById("reviewText");
+      const detailedBtn = document.getElementById("detailedBtn");
+      const shortBtn = document.getElementById("shortBtn");
+      const regenBtn = document.getElementById("regenBtn");
+      const submitBtn = document.getElementById("submitBtn");
+      const statusBanner = document.getElementById("statusBanner");
+
+      let currentRating = 0;
+      let reviewMode = "detailed";
+
+      function pickRandomReview(rating) {
+        const list = TEMPLATES[category][reviewMode][rating] || [];
+        return list[Math.floor(Math.random() * list.length)] || "";
+      }
+
+      function updateStars(rating) {
+        stars.forEach((star) => {
+          star.classList.toggle("active", Number(star.dataset.value) <= rating);
+        });
+      }
+
+      function setMode(mode) {
+        reviewMode = mode;
+        detailedBtn.classList.toggle("active", mode === "detailed");
+        shortBtn.classList.toggle("active", mode === "short");
+        if (currentRating) {
+          reviewText.value = pickRandomReview(currentRating);
+          statusBanner.classList.remove("show");
+        }
+      }
+
+      function copyFallback(text) {
+        reviewText.select();
+        reviewText.setSelectionRange(0, text.length);
+        try { document.execCommand("copy"); } catch (e) {}
+      }
+
+      detailedBtn.addEventListener("click", () => setMode("detailed"));
+      shortBtn.addEventListener("click", () => setMode("short"));
+
+      stars.forEach((star) => {
+        star.addEventListener("click", () => {
+          currentRating = Number(star.dataset.value);
+          updateStars(currentRating);
+          ratingLabel.textContent = `${currentRating} Star${currentRating > 1 ? "s" : ""} — ${LABELS[currentRating]}`;
+          reviewText.value = pickRandomReview(currentRating);
+          reviewBox.classList.add("show");
+          statusBanner.classList.remove("show");
+        });
+      });
+
+      regenBtn.addEventListener("click", () => {
+        if (currentRating) {
+          reviewText.value = pickRandomReview(currentRating);
+          statusBanner.classList.remove("show");
+        }
+      });
+
+      submitBtn.addEventListener("click", async () => {
+        const text = reviewText.value.trim();
+
+        if (text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            try { await navigator.clipboard.writeText(text); } catch { copyFallback(text); }
+          } else {
+            copyFallback(text);
+          }
+        }
+
+        statusBanner.classList.add("show");
+        setTimeout(() => {
+          window.open(mapsUrl, "_blank", "noopener,noreferrer");
+        }, 450);
+      });
+    }
+  </script>
+</body>
+</html>
