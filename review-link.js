@@ -1,3 +1,6 @@
+// Paste your Cloudflare Worker address between the quotes
+const API_URL = 'https://productmate.com/google-review-link-generator';
+
 // Turns a Google Maps link into a "write a review" link.
 // 1) Productmate's public API (the same generator as their web page)
 // 2) Backup: read the place ID from a full Maps address
@@ -14,7 +17,7 @@ function localReview(u) {
 
 async function getReviewLink(mapsUrl) {
   try {
-    const r = await fetch('https://productmate.com/api/v1/google-review-link', {
+    const r = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ maps_url: mapsUrl }),
