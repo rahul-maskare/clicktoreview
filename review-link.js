@@ -1,5 +1,5 @@
 // Paste your Cloudflare Worker address between the quotes
-const API_URL = 'https://YOUR-WORKER.workers.dev';
+const API_URL = 'https://productmate.com/google-review-link-generator';
 
 // Turns a Google Maps link into a "write a review" link.
 // 1) Full Maps address: the place ID is worked out right here
