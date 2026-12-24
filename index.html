@@ -210,11 +210,16 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 10px 22px rgba(37, 99, 235, 0.24);
-      transition: transform 0.12s, box-shadow 0.2s;
+      transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
     }
 
     .btn:active {
       transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -338,6 +343,22 @@
     }
 
     .poster-wrap.show {
+      display: block;
+    }
+
+    .resolve-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: none;
+      word-break: break-all;
+    }
+
+    .resolve-status.show {
       display: block;
     }
 
@@ -520,7 +541,7 @@
     @media print {
       body { background: #fff !important; padding: 0; }
       .card { box-shadow: none; border: none; max-width: 100%; padding: 0; }
-      #setupForm, .qr-link, .no-print { display: none !important; }
+      #setupForm, .qr-link, .no-print, .resolve-status { display: none !important; }
       .poster-wrap { border: none; margin: 0; padding: 0; }
       .standee-card { box-shadow: none; margin: 20px auto; max-width: 390px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -576,11 +597,11 @@
         <div style="text-align:center;">
           <div class="badge">POSTER &amp; QR BUILDER</div>
           <div class="place-name" style="margin-bottom:6px;">Generate Shop QR Poster</div>
-          <p class="subtitle" style="margin-bottom:16px;">Paste Google Maps link, choose a poster style, and print instantly.</p>
+          <p class="subtitle" style="margin-bottom:16px;">Paste any Google Maps link—we'll resolve the direct review link, pick your theme, and print instantly.</p>
         </div>
 
         <label for="shopUrlInput">Google Maps Link *</label>
-        <input type="url" id="shopUrlInput" placeholder="https://www.google.com/maps/place/... or https://maps.app.goo.gl/..." />
+        <input type="url" id="shopUrlInput" placeholder="https://maps.app.goo.gl/... or https://www.google.com/maps/place/..." />
 
         <label for="shopNameInput">Shop / Place Name (auto-filled from full URL, editable)</label>
         <input type="text" id="shopNameInput" placeholder="e.g., Rahul Cafe" />
@@ -638,6 +659,8 @@
       </div>
 
       <div class="poster-wrap" id="posterWrap">
+        <div class="resolve-status" id="resolveStatus"></div>
+
         <div class="standee-card theme-friendly" id="standeeCard">
           <img id="standeeLogo" class="standee-logo" alt="Shop Logo" />
           <div class="standee-kicker" id="standeeKicker">Google Review</div>
@@ -709,34 +732,11 @@
           ]
         },
         short: {
-          5: [
-            "Great quality, fair prices, and helpful staff at {name}!",
-            "Excellent shop—highly recommended!",
-            "Loved shopping at {name}. Five stars!",
-            "Best place around for quality and service!",
-            "Smooth experience and very polite team!"
-          ],
-          4: [
-            "Good products and friendly service. Worth visiting.",
-            "Nice variety and smooth shopping experience at {name}.",
-            "Very good quality and fair pricing.",
-            "Pleasant visit—would shop here again."
-          ],
-          3: [
-            "Decent shop, okay variety and pricing.",
-            "Average experience, met basic expectations.",
-            "Okay for quick shopping."
-          ],
-          2: [
-            "Below expectations. Service needs improvement.",
-            "Limited options and slow assistance today.",
-            "Could be much better."
-          ],
-          1: [
-            "Not satisfied with the experience today.",
-            "Needs major improvement in service.",
-            "Disappointing visit overall."
-          ]
+          5: ["Great quality, fair prices, and helpful staff at {name}!", "Excellent shop—highly recommended!", "Loved shopping at {name}. Five stars!", "Best place around for quality and service!", "Smooth experience and very polite team!"],
+          4: ["Good products and friendly service. Worth visiting.", "Nice variety and smooth shopping experience at {name}.", "Very good quality and fair pricing.", "Pleasant visit—would shop here again."],
+          3: ["Decent shop, okay variety and pricing.", "Average experience, met basic expectations.", "Okay for quick shopping."],
+          2: ["Below expectations. Service needs improvement.", "Limited options and slow assistance today.", "Could be much better."],
+          1: ["Not satisfied with the experience today.", "Needs major improvement in service.", "Disappointing visit overall."]
         }
       },
       cafe: {
@@ -771,326 +771,107 @@
           ]
         },
         short: {
-          5: [
-            "Delicious food, great vibe, and quick service at {name}!",
-            "Loved the taste and hospitality—must visit!",
-            "Amazing flavors and clean seating. Five stars!",
-            "Fresh food and super friendly staff!",
-            "Best spot around to relax and eat well!"
-          ],
-          4: [
-            "Good food and nice ambience. Would visit again.",
-            "Tasty dishes and polite staff at {name}.",
-            "Pleasant atmosphere and fair prices.",
-            "Very good overall—minor wait but worth it."
-          ],
-          3: [
-            "Okay food, good for a quick stop.",
-            "Decent taste and seating.",
-            "Average experience overall."
-          ],
-          2: [
-            "Food and service could be better.",
-            "Slow order service today.",
-            "Below expectations."
-          ],
-          1: [
-            "Not satisfied with the food or service.",
-            "Disappointing experience today.",
-            "Needs major improvement."
-          ]
+          5: ["Delicious food, great vibe, and quick service at {name}!", "Loved the taste and hospitality—must visit!", "Amazing flavors and clean seating. Five stars!", "Fresh food and super friendly staff!", "Best spot around to relax and eat well!"],
+          4: ["Good food and nice ambience. Would visit again.", "Tasty dishes and polite staff at {name}.", "Pleasant atmosphere and fair prices.", "Very good overall—minor wait but worth it."],
+          3: ["Okay food, good for a quick stop.", "Decent taste and seating.", "Average experience overall."],
+          2: ["Food and service could be better.", "Slow order service today.", "Below expectations."],
+          1: ["Not satisfied with the food or service.", "Disappointing experience today.", "Needs major improvement."]
         }
       },
       service: {
         detailed: {
-          5: [
-            "Truly professional, transparent, and timely service at {name}. The team handled everything smoothly and explained every step clearly. Highly recommend!",
-            "Outstanding experience! Polite staff, quick turnaround, and genuine care for customer satisfaction at {name}.",
-            "Reliable and hassle-free process from start to finish. Very impressed with the professionalism at {name}.",
-            "Skilled team and great communication throughout. {name} delivers exactly what they promise."
-          ],
-          4: [
-            "Very good service overall at {name}. Professional staff and smooth coordination. Would happily recommend them.",
-            "Reliable and polite team. Everything was handled well with just a minor delay in scheduling.",
-            "Satisfied with the support and clarity provided. Good experience overall."
-          ],
-          3: [
-            "Satisfactory service overall. The work got done as promised, though turnaround time at {name} can be improved.",
-            "Decent experience—met basic expectations with some room for faster follow-up.",
-            "Average service speed, though the team was polite."
-          ],
-          2: [
-            "Service at {name} was slower than expected and communication could have been clearer.",
-            "Expected smoother coordination and quicker updates during this visit."
-          ],
-          1: [
-            "Unsatisfactory service experience at {name}. Better professionalism, timeliness, and support are needed.",
-            "Disappointed with the responsiveness today. Significant improvement needed."
-          ]
+          5: ["Truly professional, transparent, and timely service at {name}. The team handled everything smoothly and explained every step clearly. Highly recommend!", "Outstanding experience! Polite staff, quick turnaround, and genuine care for customer satisfaction at {name}.", "Reliable and hassle-free process from start to finish. Very impressed with the professionalism at {name}.", "Skilled team and great communication throughout. {name} delivers exactly what they promise."],
+          4: ["Very good service overall at {name}. Professional staff and smooth coordination. Would happily recommend them.", "Reliable and polite team. Everything was handled well with just a minor delay in scheduling.", "Satisfied with the support and clarity provided. Good experience overall."],
+          3: ["Satisfactory service overall. The work got done as promised, though turnaround time at {name} can be improved.", "Decent experience—met basic expectations with some room for faster follow-up.", "Average service speed, though the team was polite."],
+          2: ["Service at {name} was slower than expected and communication could have been clearer.", "Expected smoother coordination and quicker updates during this visit."],
+          1: ["Unsatisfactory service experience at {name}. Better professionalism, timeliness, and support are needed.", "Disappointed with the responsiveness today. Significant improvement needed."]
         },
         short: {
-          5: [
-            "Very professional, quick, and reliable service at {name}!",
-            "Smooth process and polite team—highly recommended!",
-            "Trustworthy service and great communication!"
-          ],
-          4: [
-            "Good service and helpful staff at {name}.",
-            "Reliable and smooth experience overall.",
-            "Polite team and solid support."
-          ],
-          3: [
-            "Decent service, turnaround could be faster.",
-            "Okay experience overall."
-          ],
-          2: [
-            "Slower than expected. Needs better coordination.",
-            "Communication could be clearer."
-          ],
-          1: [
-            "Unsatisfactory service experience.",
-            "Needs major improvement in support."
-          ]
+          5: ["Very professional, quick, and reliable service at {name}!", "Smooth process and polite team—highly recommended!", "Trustworthy service and great communication!"],
+          4: ["Good service and helpful staff at {name}.", "Reliable and smooth experience overall.", "Polite team and solid support."],
+          3: ["Decent service, turnaround could be faster.", "Okay experience overall."],
+          2: ["Slower than expected. Needs better coordination.", "Communication could be clearer."],
+          1: ["Unsatisfactory service experience.", "Needs major improvement in support."]
         }
       },
       health: {
         detailed: {
-          5: [
-            "Very clean, well-managed, and compassionate care at {name}. The staff listened patiently, explained everything clearly, and made the visit comfortable. Highly recommended.",
-            "Prompt attention, professional doctors and staff, and hygienic surroundings at {name}. Truly trustworthy care for patients and families.",
-            "Felt well taken care of at {name}. Organized process, courteous team, and genuine concern for patient wellbeing."
-          ],
-          4: [
-            "Good medical care and courteous staff at {name}. Clean facility, just a slight wait during busy hours.",
-            "Professional attention and hygienic setup. Very satisfied with the visit overall."
-          ],
-          3: [
-            "Satisfactory visit overall. Staff were polite, though waiting time and coordination at {name} could be smoother.",
-            "Decent care, with some room to reduce queue time."
-          ],
-          2: [
-            "The wait at {name} was longer than expected and communication regarding appointments needs improvement.",
-            "Below expectations in terms of scheduling and responsiveness."
-          ],
-          1: [
-            "Disappointed with the overall management and responsiveness during my visit to {name}.",
-            "Needs significant improvement in patient coordination."
-          ]
+          5: ["Very clean, well-managed, and compassionate care at {name}. The staff listened patiently, explained everything clearly, and made the visit comfortable. Highly recommended.", "Prompt attention, professional doctors and staff, and hygienic surroundings at {name}. Truly trustworthy care for patients and families.", "Felt well taken care of at {name}. Organized process, courteous team, and genuine concern for patient wellbeing."],
+          4: ["Good medical care and courteous staff at {name}. Clean facility, just a slight wait during busy hours.", "Professional attention and hygienic setup. Very satisfied with the visit overall."],
+          3: ["Satisfactory visit overall. Staff were polite, though waiting time and coordination at {name} could be smoother.", "Decent care, with some room to reduce queue time."],
+          2: ["The wait at {name} was longer than expected and communication regarding appointments needs improvement.", "Below expectations in terms of scheduling and responsiveness."],
+          1: ["Disappointed with the overall management and responsiveness during my visit to {name}.", "Needs significant improvement in patient coordination."]
         },
         short: {
-          5: [
-            "Clean, caring, and very professional service at {name}!",
-            "Prompt attention and polite staff—highly recommended!",
-            "Hygienic facility and trustworthy care!"
-          ],
-          4: [
-            "Good care and hygienic facility at {name}.",
-            "Courteous staff and smooth visit."
-          ],
-          3: [
-            "Decent visit, minor waiting time.",
-            "Satisfactory care overall."
-          ],
-          2: [
-            "Long wait and needs better coordination.",
-            "Appointment timing needs improvement."
-          ],
-          1: [
-            "Not satisfied with the experience.",
-            "Management needs improvement."
-          ]
+          5: ["Clean, caring, and very professional service at {name}!", "Prompt attention and polite staff—highly recommended!", "Hygienic facility and trustworthy care!"],
+          4: ["Good care and hygienic facility at {name}.", "Courteous staff and smooth visit."],
+          3: ["Decent visit, minor waiting time.", "Satisfactory care overall."],
+          2: ["Long wait and needs better coordination.", "Appointment timing needs improvement."],
+          1: ["Not satisfied with the experience.", "Management needs improvement."]
         }
       },
       beauty: {
         detailed: {
-          5: [
-            "Loved the experience at {name}! Clean, hygienic setup, skilled staff, and great attention to detail. Left completely satisfied.",
-            "Fantastic ambiance and very professional team. They listen carefully to what you want and deliver great results every time.",
-            "Relaxing atmosphere, polite staff, and top-notch hygiene at {name}. Easily my go-to place now!"
-          ],
-          4: [
-            "Very good service and polite staff at {name}. Clean environment and reasonable pricing.",
-            "Really happy with the results. Neat setup and friendly team."
-          ],
-          3: [
-            "Decent service overall. Results were okay, though appointment timing could be improved.",
-            "Average experience—clean place, slight wait time."
-          ],
-          2: [
-            "Expected better attention to detail and smoother service during my visit to {name}.",
-            "Below expectations today. Hoping for better consistency next time."
-          ],
-          1: [
-            "Not satisfied with the service quality at {name} today. Needs improvement.",
-            "Disappointing experience—better professionalism needed."
-          ]
+          5: ["Loved the experience at {name}! Clean, hygienic setup, skilled staff, and great attention to detail. Left completely satisfied.", "Fantastic ambiance and very professional team. They listen carefully to what you want and deliver great results every time.", "Relaxing atmosphere, polite staff, and top-notch hygiene at {name}. Easily my go-to place now!"],
+          4: ["Very good service and polite staff at {name}. Clean environment and reasonable pricing.", "Really happy with the results. Neat setup and friendly team."],
+          3: ["Decent service overall. Results were okay, though appointment timing could be improved.", "Average experience—clean place, slight wait time."],
+          2: ["Expected better attention to detail and smoother service during my visit to {name}.", "Below expectations today. Hoping for better consistency next time."],
+          1: ["Not satisfied with the service quality at {name} today. Needs improvement.", "Disappointing experience—better professionalism needed."]
         },
         short: {
-          5: [
-            "Clean, skilled staff, and great results at {name}!",
-            "Wonderful experience—will visit again!",
-            "Great ambiance and super hygienic!"
-          ],
-          4: [
-            "Good service and hygienic setup.",
-            "Polite staff and nice ambiance at {name}."
-          ],
-          3: [
-            "Okay service, timing could be better.",
-            "Decent visit overall."
-          ],
-          2: [
-            "Below expectations today.",
-            "Service could be more attentive."
-          ],
-          1: [
-            "Not satisfied with the service.",
-            "Needs improvement."
-          ]
+          5: ["Clean, skilled staff, and great results at {name}!", "Wonderful experience—will visit again!", "Great ambiance and super hygienic!"],
+          4: ["Good service and hygienic setup.", "Polite staff and nice ambiance at {name}."],
+          3: ["Okay service, timing could be better.", "Decent visit overall."],
+          2: ["Below expectations today.", "Service could be more attentive."],
+          1: ["Not satisfied with the service.", "Needs improvement."]
         }
       },
       auto: {
         detailed: {
-          5: [
-            "Honest pricing, skilled technicians, and very timely delivery at {name}. They explained the work clearly and returned the vehicle in great condition. Highly recommended!",
-            "Smooth and transparent experience from start to finish at {name}. Polite staff and reliable workmanship.",
-            "Great service quality and genuine parts. Really satisfied with how {name} handled everything."
-          ],
-          4: [
-            "Good service and knowledgeable team at {name}. Fair pricing with a minor delay in delivery.",
-            "Reliable work and polite staff. Would visit again for regular maintenance."
-          ],
-          3: [
-            "Decent service overall. The basic work was done properly, though turnaround time could be quicker.",
-            "Average experience at {name}—pricing was fair, waiting time was a bit long."
-          ],
-          2: [
-            "Work at {name} took longer than promised and communication could be clearer.",
-            "Below expectations in terms of delivery time and updates."
-          ],
-          1: [
-            "Not satisfied with the service quality or transparency at {name}. Needs improvement.",
-            "Disappointing experience—better workmanship and timing needed."
-          ]
+          5: ["Honest pricing, skilled technicians, and very timely delivery at {name}. They explained the work clearly and returned the vehicle in great condition. Highly recommended!", "Smooth and transparent experience from start to finish at {name}. Polite staff and reliable workmanship.", "Great service quality and genuine parts. Really satisfied with how {name} handled everything."],
+          4: ["Good service and knowledgeable team at {name}. Fair pricing with a minor delay in delivery.", "Reliable work and polite staff. Would visit again for regular maintenance."],
+          3: ["Decent service overall. The basic work was done properly, though turnaround time could be quicker.", "Average experience at {name}—pricing was fair, waiting time was a bit long."],
+          2: ["Work at {name} took longer than promised and communication could be clearer.", "Below expectations in terms of delivery time and updates."],
+          1: ["Not satisfied with the service quality or transparency at {name}. Needs improvement.", "Disappointing experience—better workmanship and timing needed."]
         },
         short: {
-          5: [
-            "Honest pricing, skilled team, and timely delivery at {name}!",
-            "Reliable workmanship—highly recommended!",
-            "Great service and transparent pricing!"
-          ],
-          4: [
-            "Good service and knowledgeable staff.",
-            "Fair pricing and smooth experience at {name}."
-          ],
-          3: [
-            "Decent work, delivery could be faster.",
-            "Okay service overall."
-          ],
-          2: [
-            "Took longer than expected.",
-            "Updates could be clearer."
-          ],
-          1: [
-            "Unsatisfactory service experience.",
-            "Needs improvement."
-          ]
+          5: ["Honest pricing, skilled team, and timely delivery at {name}!", "Reliable workmanship—highly recommended!", "Great service and transparent pricing!"],
+          4: ["Good service and knowledgeable staff.", "Fair pricing and smooth experience at {name}."],
+          3: ["Decent work, delivery could be faster.", "Okay service overall."],
+          2: ["Took longer than expected.", "Updates could be clearer."],
+          1: ["Unsatisfactory service experience.", "Needs improvement."]
         }
       },
       education: {
         detailed: {
-          5: [
-            "Supportive faculty, strong focus on fundamentals, and a very positive learning environment at {name}. A great place for students to grow with confidence.",
-            "Well-organized institution with dedicated teachers and clear guidance. {name} truly supports student development and discipline.",
-            "Great atmosphere for learning. Helpful mentors and structured guidance make {name} stand out."
-          ],
-          4: [
-            "Good teaching quality and helpful staff at {name}. Positive atmosphere for learning.",
-            "Solid faculty and supportive environment. Satisfied overall."
-          ],
-          3: [
-            "Decent institute overall. Teaching is fine, though administrative communication could be faster.",
-            "Average experience—good potential with better scheduling."
-          ],
-          2: [
-            "Expected better guidance and more timely updates for students and parents at {name}.",
-            "Communication and coordination need noticeable improvement."
-          ],
-          1: [
-            "Needs significant improvement in coordination and student support at {name}.",
-            "Not satisfied with the overall management and guidance."
-          ]
+          5: ["Supportive faculty, strong focus on fundamentals, and a very positive learning environment at {name}. A great place for students to grow with confidence.", "Well-organized institution with dedicated teachers and clear guidance. {name} truly supports student development and discipline.", "Great atmosphere for learning. Helpful mentors and structured guidance make {name} stand out."],
+          4: ["Good teaching quality and helpful staff at {name}. Positive atmosphere for learning.", "Solid faculty and supportive environment. Satisfied overall."],
+          3: ["Decent institute overall. Teaching is fine, though administrative communication could be faster.", "Average experience—good potential with better scheduling."],
+          2: ["Expected better guidance and more timely updates for students and parents at {name}.", "Communication and coordination need noticeable improvement."],
+          1: ["Needs significant improvement in coordination and student support at {name}.", "Not satisfied with the overall management and guidance."]
         },
         short: {
-          5: [
-            "Supportive teachers and great learning environment at {name}!",
-            "Well-organized and dedicated faculty!",
-            "Excellent place for students to learn!"
-          ],
-          4: [
-            "Good teaching and positive atmosphere.",
-            "Helpful staff and solid guidance at {name}."
-          ],
-          3: [
-            "Decent overall, communication can improve.",
-            "Satisfactory institute."
-          ],
-          2: [
-            "Needs better coordination and guidance.",
-            "Updates could be faster."
-          ],
-          1: [
-            "Not satisfied with the overall support.",
-            "Needs major improvement."
-          ]
+          5: ["Supportive teachers and great learning environment at {name}!", "Well-organized and dedicated faculty!", "Excellent place for students to learn!"],
+          4: ["Good teaching and positive atmosphere.", "Helpful staff and solid guidance at {name}."],
+          3: ["Decent overall, communication can improve.", "Satisfactory institute."],
+          2: ["Needs better coordination and guidance.", "Updates could be faster."],
+          1: ["Not satisfied with the overall support.", "Needs major improvement."]
         }
       },
       place: {
         detailed: {
-          5: [
-            "A beautifully maintained and deeply inspiring landmark. The surroundings at {name} are clean, peaceful, and welcoming—a proud symbol for the local community.",
-            "Well-preserved and thoughtfully cared for. {name} is easy to locate, neat, and offers a calm atmosphere for visitors of all ages.",
-            "Great local landmark with respectful upkeep and clean premises. Always a meaningful and pleasant place to stop by."
-          ],
-          4: [
-            "Nice, clean, and respected landmark with easy access. {name} is a good spot to visit and appreciate local heritage.",
-            "Well-maintained place with pleasant surroundings. A few more seating or lighting upgrades would make it even better."
-          ],
-          3: [
-            "Meaningful landmark worth visiting, though the surrounding area at {name} could benefit from more regular cleaning.",
-            "Decent place overall. Better lighting, signage, or shade nearby would significantly improve the visitor experience."
-          ],
-          2: [
-            "An important landmark for the community, but cleanliness and maintenance around {name} currently need attention.",
-            "Needs better upkeep and lighting so visitors can appreciate this place properly."
-          ],
-          1: [
-            "The surroundings at {name} are not being properly maintained right now. Regular cleaning and better care are needed.",
-            "Urgent maintenance and cleaning required in this area."
-          ]
+          5: ["A beautifully maintained and deeply inspiring landmark. The surroundings at {name} are clean, peaceful, and welcoming—a proud symbol for the local community.", "Well-preserved and thoughtfully cared for. {name} is easy to locate, neat, and offers a calm atmosphere for visitors of all ages.", "Great local landmark with respectful upkeep and clean premises. Always a meaningful and pleasant place to stop by."],
+          4: ["Nice, clean, and respected landmark with easy access. {name} is a good spot to visit and appreciate local heritage.", "Well-maintained place with pleasant surroundings. A few more seating or lighting upgrades would make it even better."],
+          3: ["Meaningful landmark worth visiting, though the surrounding area at {name} could benefit from more regular cleaning.", "Decent place overall. Better lighting, signage, or shade nearby would significantly improve the visitor experience."],
+          2: ["An important landmark for the community, but cleanliness and maintenance around {name} currently need attention.", "Needs better upkeep and lighting so visitors can appreciate this place properly."],
+          1: ["The surroundings at {name} are not being properly maintained right now. Regular cleaning and better care are needed.", "Urgent maintenance and cleaning required in this area."]
         },
         short: {
-          5: [
-            "Clean, peaceful, and well-maintained landmark!",
-            "Inspiring local spot at {name}—worth visiting!",
-            "Proud and neatly kept community landmark!"
-          ],
-          4: [
-            "Nice, clean place and easy to locate.",
-            "Well-kept landmark with calm surroundings."
-          ],
-          3: [
-            "Good landmark, needs more regular cleaning.",
-            "Decent place, could use better lighting."
-          ],
-          2: [
-            "Important spot, needs better maintenance.",
-            "Cleanliness needs attention."
-          ],
-          1: [
-            "Surrounding area needs urgent cleaning.",
-            "Needs proper care and upkeep."
-          ]
+          5: ["Clean, peaceful, and well-maintained landmark!", "Inspiring local spot at {name}—worth visiting!", "Proud and neatly kept community landmark!"],
+          4: ["Nice, clean place and easy to locate.", "Well-kept landmark with calm surroundings."],
+          3: ["Good landmark, needs more regular cleaning.", "Decent place, could use better lighting."],
+          2: ["Important spot, needs better maintenance.", "Cleanliness needs attention."],
+          1: ["Surrounding area needs urgent cleaning.", "Needs proper care and upkeep."]
         }
       }
     };
@@ -1112,6 +893,7 @@
       const standeeLogo = document.getElementById("standeeLogo");
       const genQrBtn = document.getElementById("genQrBtn");
       const posterWrap = document.getElementById("posterWrap");
+      const resolveStatus = document.getElementById("resolveStatus");
       const qrImg = document.getElementById("qrImg");
       const qrLinkText = document.getElementById("qrLinkText");
       const copyLinkBtn = document.getElementById("copyLinkBtn");
@@ -1158,6 +940,24 @@
         return "";
       }
 
+      async function resolveDirectReviewUrl(mapsUrl) {
+        try {
+          const res = await fetch("https://productmate.com/api/v1/google-review-link", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ maps_url: mapsUrl })
+          });
+          if (!res.ok) return { placeId: "", reviewUrl: mapsUrl, resolved: false };
+          const data = await res.json();
+          if (data.review_url) {
+            return { placeId: data.place_id || "", reviewUrl: data.review_url, resolved: true };
+          }
+          return { placeId: "", reviewUrl: mapsUrl, resolved: false };
+        } catch (e) {
+          return { placeId: "", reviewUrl: mapsUrl, resolved: false };
+        }
+      }
+
       shopUrlInput.addEventListener("input", () => {
         const extracted = extractNameFromMapsUrl(shopUrlInput.value.trim());
         if (extracted) {
@@ -1184,18 +984,31 @@
         reader.readAsDataURL(file);
       });
 
-      genQrBtn.addEventListener("click", () => {
-        const url = shopUrlInput.value.trim();
-        const name = shopNameInput.value.trim() || extractNameFromMapsUrl(url) || "Our Place";
+      genQrBtn.addEventListener("click", async () => {
+        const rawUrl = shopUrlInput.value.trim();
+        const name = shopNameInput.value.trim() || extractNameFromMapsUrl(rawUrl) || "Our Place";
         const type = shopTypeInput.value;
 
-        if (!url) {
+        if (!rawUrl) {
           alert("Please paste a Google Maps link.");
           return;
         }
 
+        genQrBtn.disabled = true;
+        genQrBtn.textContent = "Resolving Google Maps Link...";
+
+        const result = await resolveDirectReviewUrl(rawUrl);
+        const targetUrl = result.reviewUrl;
+
         const baseUrl = window.location.origin + window.location.pathname;
-        const finalUrl = `${baseUrl}?name=${encodeURIComponent(name)}&url=${encodeURIComponent(url)}&type=${encodeURIComponent(type)}`;
+        const finalUrl = `${baseUrl}?name=${encodeURIComponent(name)}&url=${encodeURIComponent(targetUrl)}&type=${encodeURIComponent(type)}`;
+
+        if (result.resolved) {
+          resolveStatus.textContent = `✓ Direct review link resolved (Place ID: ${result.placeId || "detected"})`;
+        } else {
+          resolveStatus.textContent = `ℹ Using original Google Maps link (direct API unavailable or CORS-blocked).`;
+        }
+        resolveStatus.classList.add("show");
 
         applyTheme(selectedTheme);
         document.getElementById("standeeName").textContent = name;
@@ -1209,6 +1022,9 @@
         qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(finalUrl)}`;
         qrLinkText.textContent = finalUrl;
         posterWrap.classList.add("show");
+
+        genQrBtn.disabled = false;
+        genQrBtn.textContent = "Generate Styled QR Poster";
       });
 
       copyLinkBtn.addEventListener("click", async () => {
