@@ -1,12 +1,12 @@
 // Paste your Cloudflare Worker address between the quotes
-const API_URL = 'https://productmate.com/google-review-link-generator';
+const API_URL = 'https://YOUR-WORKER.workers.dev';
 
 // Turns a Google Maps link into a "write a review" link.
-// 1) Productmate's public API (the same generator as their web page)
-// 2) Backup: read the place ID from a full Maps address
+// 1) Full Maps address: the place ID is worked out right here
+// 2) Short link: your Cloudflare Worker opens it and works out the ID
 function localReview(u) {
   let d = u; try { d = decodeURIComponent(u); } catch (e) {}
-  const m = d.match(/!1s0x([0-9a-f]+):0x([0-9a-f]+)/i);
+  const m = d.match(/(?:!1s|ftid=)0x([0-9a-f]+):0x([0-9a-f]+)/i);
   if (!m) return '';
   const le = h => h.padStart(16, '0').match(/../g).reverse()
     .map(x => String.fromCharCode(parseInt(x, 16))).join('');
@@ -16,6 +16,8 @@ function localReview(u) {
 }
 
 async function getReviewLink(mapsUrl) {
+  const direct = localReview(mapsUrl);
+  if (direct) return direct;
   try {
     const r = await fetch(API_URL, {
       method: 'POST',
@@ -26,5 +28,5 @@ async function getReviewLink(mapsUrl) {
     const j = await r.json();
     if (r.ok && /^https:\/\/search\.google\.com\//.test(j.review_url)) return j.review_url;
   } catch (e) { console.warn('Review link API failed:', e); }
-  return localReview(mapsUrl);
+  return '';
 }
