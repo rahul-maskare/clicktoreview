@@ -54,7 +54,7 @@
     }
 
     .setup-card-wide {
-      max-width: 510px;
+      max-width: 560px;
     }
 
     .badge {
@@ -152,7 +152,6 @@
       padding: 5px 10px;
       border-radius: 7px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
     }
 
     .toggle-btn.active {
@@ -170,6 +169,7 @@
       cursor: pointer;
       padding: 6px 11px;
       border-radius: 10px;
+      transition: background 0.15s;
     }
 
     .pill-btn:hover {
@@ -189,7 +189,7 @@
     }
 
     textarea {
-      height: 122px;
+      height: 124px;
       line-height: 1.5;
       resize: none;
     }
@@ -210,6 +210,11 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 10px 22px rgba(37, 99, 235, 0.24);
+      transition: transform 0.12s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn-secondary {
@@ -242,7 +247,6 @@
       font-size: 0.78rem;
       color: var(--muted);
       text-align: center;
-      line-height: 1.5;
     }
 
     /* Setup Panel */
@@ -272,12 +276,6 @@
       margin-bottom: 14px;
       cursor: pointer;
       display: block;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .upload-box:hover {
-      border-color: var(--primary);
-      background: #eff6ff;
     }
 
     .upload-box input[type="file"] {
@@ -295,6 +293,42 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
     }
 
+    /* Theme Picker Grid */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .theme-chip {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+      background: #fff;
+      color: #1e293b;
+    }
+
+    .theme-chip:hover {
+      transform: translateY(-1px);
+    }
+
+    .theme-chip.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .theme-swatch {
+      height: 22px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
     .poster-wrap {
       display: none;
       margin-top: 20px;
@@ -307,18 +341,21 @@
       display: block;
     }
 
+    /* Base Standee Card */
     .standee-card {
-      background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 26px 20px;
-      margin-bottom: 14px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2);
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin: 0 auto 14px;
+      max-width: 390px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
     }
 
     .standee-logo {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 18px;
       object-fit: cover;
       border: 3px solid rgba(255, 255, 255, 0.9);
@@ -327,46 +364,142 @@
       background: #fff;
     }
 
-    .standee-name {
-      font-size: 1.35rem;
+    .standee-kicker {
+      font-size: 0.78rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .standee-headline {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 6px;
+    }
+
+    .standee-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      opacity: 0.92;
     }
 
     .standee-sub {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       opacity: 0.88;
       margin-bottom: 14px;
     }
 
-    .standee-stars {
-      color: #fbbf24;
-      font-size: 1.5rem;
-      letter-spacing: 3px;
-      margin-bottom: 14px;
-    }
-
-    .standee-qr-bg {
+    .standee-qr-frame {
       background: #fff;
       display: inline-block;
       padding: 12px;
-      border-radius: 16px;
-      margin-bottom: 12px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
     }
 
-    .standee-qr-bg img {
-      width: 190px;
-      height: 190px;
+    .standee-qr-frame img {
+      width: 196px;
+      height: 196px;
       display: block;
     }
 
-    .standee-cta {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      opacity: 0.95;
+    .standee-stars {
+      font-size: 1.45rem;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
     }
+
+    .standee-cta {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 9px 20px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .standee-footer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* 6 Poster Themes */
+    .theme-friendly {
+      background: linear-gradient(180deg, #fffef5 0%, #eff6ff 100%);
+      color: #0f172a;
+      border: 4px solid #2563eb;
+    }
+    .theme-friendly .standee-kicker { background: #facc15; color: #0f172a; }
+    .theme-friendly .standee-qr-frame { border: 4px solid #2563eb; }
+    .theme-friendly .standee-stars { color: #f59e0b; }
+    .theme-friendly .standee-cta { background: #dc2626; color: #fff; }
+    .theme-friendly .standee-footer { color: #1d4ed8; }
+
+    .theme-corporate {
+      background: linear-gradient(125deg, #f8fafc 46%, #0f172a 46.5%);
+      color: #fff;
+      border: 2px solid #cbd5e1;
+    }
+    .theme-corporate .standee-kicker { background: #facc15; color: #0f172a; }
+    .theme-corporate .standee-headline { color: #0f172a; background: rgba(255,255,255,0.92); display: inline-block; padding: 6px 12px; border-radius: 10px; }
+    .theme-corporate .standee-name { color: #f8fafc; background: rgba(15,23,42,0.75); display: inline-block; padding: 3px 10px; border-radius: 8px; }
+    .theme-corporate .standee-qr-frame { border: 4px solid #facc15; }
+    .theme-corporate .standee-stars { color: #facc15; }
+    .theme-corporate .standee-cta { background: #facc15; color: #0f172a; }
+
+    .theme-bold {
+      background: radial-gradient(circle at top, #27272a 0%, #09090b 100%);
+      color: #fff;
+      border: 4px solid #facc15;
+    }
+    .theme-bold .standee-kicker { background: #facc15; color: #09090b; }
+    .theme-bold .standee-headline { color: #facc15; }
+    .theme-bold .standee-qr-frame { border: 4px solid #facc15; }
+    .theme-bold .standee-stars { color: #facc15; }
+    .theme-bold .standee-cta { background: #facc15; color: #09090b; }
+
+    .theme-neon {
+      background: linear-gradient(160deg, #070b1f 0%, #160d35 60%, #061830 100%);
+      color: #f8fafc;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35), inset 0 0 24px rgba(168, 85, 247, 0.25);
+    }
+    .theme-neon .standee-kicker { background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid #38bdf8; }
+    .theme-neon .standee-headline { background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6); -webkit-background-clip: text; color: transparent; }
+    .theme-neon .standee-qr-frame { border: 3px solid #a855f7; box-shadow: 0 0 22px rgba(56, 189, 248, 0.45); }
+    .theme-neon .standee-stars { color: #38bdf8; }
+    .theme-neon .standee-cta { background: linear-gradient(90deg, #06b6d4, #a855f7); color: #fff; }
+
+    .theme-eco {
+      background: linear-gradient(180deg, #fdf8ec 0%, #f1f7e8 100%);
+      color: #2f3e1e;
+      border: 4px solid #4d7c0f;
+    }
+    .theme-eco .standee-kicker { background: #4d7c0f; color: #fff; }
+    .theme-eco .standee-headline { color: #1a2e05; }
+    .theme-eco .standee-qr-frame { border: 4px solid #65a30d; }
+    .theme-eco .standee-stars { color: #ca8a04; }
+    .theme-eco .standee-cta { background: #3f6212; color: #fff; }
+
+    .theme-luxury {
+      background: linear-gradient(160deg, #0a0a0a 0%, #1c1917 100%);
+      color: #fef3c7;
+      border: 3px solid #d4af37;
+    }
+    .theme-luxury .standee-kicker { background: transparent; color: #d4af37; border: 1px solid #d4af37; }
+    .theme-luxury .standee-headline { color: #f5d061; letter-spacing: 0.5px; }
+    .theme-luxury .standee-qr-frame { border: 3px solid #d4af37; }
+    .theme-luxury .standee-stars { color: #f5d061; }
+    .theme-luxury .standee-cta { background: linear-gradient(90deg, #b48a2c, #f5d061, #b48a2c); color: #111; }
 
     .qr-link {
       font-size: 0.76rem;
@@ -389,7 +522,7 @@
       .card { box-shadow: none; border: none; max-width: 100%; padding: 0; }
       #setupForm, .qr-link, .no-print { display: none !important; }
       .poster-wrap { border: none; margin: 0; padding: 0; }
-      .standee-card { box-shadow: none; margin: 20px auto; max-width: 360px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .standee-card { box-shadow: none; margin: 20px auto; max-width: 390px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -437,22 +570,22 @@
       </div>
     </div>
 
-    <!-- LINK-ONLY SHOP QR GENERATOR VIEW (?setup=1) -->
+    <!-- SETUP & 6-THEME POSTER GENERATOR (?setup=1) -->
     <div class="setup-panel" id="setupView">
       <div id="setupForm">
         <div style="text-align:center;">
-          <div class="badge">SMART AUTO-DETECT</div>
-          <div class="place-name" style="margin-bottom:6px;">Paste Google Maps Link</div>
-          <p class="subtitle" style="margin-bottom:18px;">Paste a Google Maps link—name &amp; category auto-detect with zero server storage.</p>
+          <div class="badge">POSTER &amp; QR BUILDER</div>
+          <div class="place-name" style="margin-bottom:6px;">Generate Shop QR Poster</div>
+          <p class="subtitle" style="margin-bottom:16px;">Paste Google Maps link, choose a poster style, and print instantly.</p>
         </div>
 
         <label for="shopUrlInput">Google Maps Link *</label>
         <input type="url" id="shopUrlInput" placeholder="https://www.google.com/maps/place/... or https://maps.app.goo.gl/..." />
 
-        <label for="shopNameInput">Detected Shop / Place Name (editable)</label>
-        <input type="text" id="shopNameInput" placeholder="Auto-filled from full Maps URL, or type here" />
+        <label for="shopNameInput">Shop / Place Name (auto-filled from full URL, editable)</label>
+        <input type="text" id="shopNameInput" placeholder="e.g., Rahul Cafe" />
 
-        <label for="shopTypeInput">Detected Category (editable)</label>
+        <label for="shopTypeInput">Category (auto-detected, editable)</label>
         <select id="shopTypeInput">
           <option value="shop">Retail / General Shop</option>
           <option value="cafe">Cafe / Restaurant / Bakery</option>
@@ -464,6 +597,34 @@
           <option value="place">Public Landmark / Statue / Temple</option>
         </select>
 
+        <label>Choose Poster Style (6 Designs)</label>
+        <div class="theme-grid" id="themeGrid">
+          <div class="theme-chip active" data-theme="friendly">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#2563eb,#facc15);"></div>
+            Friendly
+          </div>
+          <div class="theme-chip" data-theme="corporate">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#f8fafc 45%,#0f172a 55%);border:1px solid #cbd5e1;"></div>
+            Corporate
+          </div>
+          <div class="theme-chip" data-theme="bold">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#09090b,#facc15);"></div>
+            Black &amp; Yellow
+          </div>
+          <div class="theme-chip" data-theme="neon">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#06b6d4,#a855f7,#f472b6);"></div>
+            Neon Glow
+          </div>
+          <div class="theme-chip" data-theme="eco">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#fdf8ec,#4d7c0f);"></div>
+            Eco Wood
+          </div>
+          <div class="theme-chip" data-theme="luxury">
+            <div class="theme-swatch" style="background:linear-gradient(90deg,#0a0a0a,#d4af37);"></div>
+            Luxury Gold
+          </div>
+        </div>
+
         <label>Shop Logo / Photo (optional — poster only, never uploaded)</label>
         <label class="upload-box" for="logoFileInput">
           <img id="uploadPreview" class="upload-preview" alt="Preview" />
@@ -473,19 +634,22 @@
           <input type="file" id="logoFileInput" accept="image/*" />
         </label>
 
-        <button class="btn" id="genQrBtn" type="button">Generate Smart QR Poster</button>
+        <button class="btn" id="genQrBtn" type="button">Generate Styled QR Poster</button>
       </div>
 
       <div class="poster-wrap" id="posterWrap">
-        <div class="standee-card">
+        <div class="standee-card theme-friendly" id="standeeCard">
           <img id="standeeLogo" class="standee-logo" alt="Shop Logo" />
+          <div class="standee-kicker" id="standeeKicker">Google Review</div>
+          <div class="standee-headline" id="standeeHeadline">We'd Love Your Feedback!</div>
           <div class="standee-name" id="standeeName"></div>
-          <div class="standee-sub">Scan to leave us a quick Google review</div>
-          <div class="standee-stars">★★★★★</div>
-          <div class="standee-qr-bg">
+          <div class="standee-sub" id="standeeSub">It takes less than 1 minute</div>
+          <div class="standee-qr-frame">
             <img id="qrImg" alt="Shop QR Code" />
           </div>
-          <div class="standee-cta">Scan with phone camera</div>
+          <div class="standee-stars">★★★★★</div>
+          <div class="standee-cta" id="standeeCta">Scan &amp; Review</div>
+          <div class="standee-footer" id="standeeFooter">Thank You for Your Support!</div>
         </div>
 
         <div class="qr-link" id="qrLinkText"></div>
@@ -503,177 +667,435 @@
   <script>
     const params = new URLSearchParams(window.location.search);
 
+    const POSTER_COPY = {
+      friendly: { kicker: "Rate • Review • Share", headline: "We'd Love Your Google Review!", sub: "Share your experience & support our growth", cta: "Scan & Connect", footer: "Thank You for Your Support!" },
+      corporate: { kicker: "Google Feedback", headline: "Share Your Feedback on Google", sub: "Your review helps us serve you better", cta: "Scan & Leave a Review", footer: "Thank You! Your Support Means a Lot" },
+      bold: { kicker: "Customer Reviews", headline: "Your Feedback Matters!", sub: "Loved our service? Drop a quick review", cta: "Scan to Write a Review", footer: "Quick & Easy • Takes 5 Seconds" },
+      neon: { kicker: "Discover Us", headline: "Review • Rate • Share", sub: "Your feedback helps us grow", cta: "Scan to Review Us", footer: "Thank You for Visiting!" },
+      eco: { kicker: "Dear Valued Customer", headline: "We'd Love to Hear Your Feedback!", sub: "Share your experience & help us improve", cta: "Review Us on Google", footer: "Thank You for Supporting Local!" },
+      luxury: { kicker: "Google Review", headline: "Thank You For Choosing Us", sub: "Your trust & support mean a lot to us", cta: "Scan to Write a Review", footer: "It Takes Just 5 Seconds" }
+    };
+
     const TEMPLATES = {
       shop: {
         detailed: {
           5: [
-            "Exceptional quality and genuinely helpful staff! The shop is well-organized, pricing is fair, and the entire experience was smooth from start to finish. Highly recommended.",
-            "One of the best shops in the area. Great product selection, polite customer service, and honest pricing. I will definitely be returning.",
-            "Had a wonderful shopping experience here. The team takes time to understand what you need and ensures you get the best value."
+            "Exceptional quality and genuinely helpful staff at {name}! The shop is well-organized, pricing is fair, and the entire experience was smooth from start to finish. Highly recommended.",
+            "One of the best shops around. {name} has a great product selection, polite customer service, and honest pricing. I will definitely be returning.",
+            "Had a wonderful shopping experience at {name}. The team takes time to understand what you need and ensures you get the best value.",
+            "Top-notch quality and warm hospitality. Everything at {name} is neatly arranged, making it easy to find what you're looking for. Five stars well deserved.",
+            "Really impressed with {name}. Authentic products, reasonable prices, and a very welcoming team. Will happily recommend it to friends and family."
           ],
           4: [
-            "Very good shopping experience overall. Friendly staff, quality products, and reasonable prices. Definitely worth visiting again.",
-            "Nice variety and prompt service from the team. The store is clean and well-maintained."
+            "Very good shopping experience at {name}. Friendly staff, quality products, and reasonable prices. Definitely worth visiting again.",
+            "Nice variety and prompt service from the team. The store is clean and well-maintained—just a slight wait during peak hours.",
+            "Really satisfied with my purchase at {name}. Helpful staff and solid product quality. Would gladly recommend this shop.",
+            "Good overall experience. Fair pricing and polite staff make {name} a reliable place to shop."
           ],
-          3: ["Decent shop with okay variety and standard pricing. Staff were polite, though checkout speed could be improved slightly."],
-          2: ["My visit was below expectations. Product availability and staff responsiveness could use noticeable improvement."],
-          1: ["Disappointed with my visit today. Customer service and overall coordination need significant improvement."]
+          3: [
+            "Decent shop with okay variety and standard pricing. Staff were polite, though checkout speed could be improved slightly.",
+            "Average experience at {name}. It met my basic expectations, and with a bit more organization it could be even better.",
+            "Okay visit overall. Good for quick essentials, though product stock could be refreshed more often."
+          ],
+          2: [
+            "My visit to {name} was below expectations. Product availability and staff responsiveness could use noticeable improvement.",
+            "Not fully satisfied with the experience today. Hoping to see better service quality and faster assistance next time.",
+            "A bit disappointed with the service speed and stock options during this visit."
+          ],
+          1: [
+            "Disappointed with my visit today. Customer service and overall coordination at {name} need significant improvement.",
+            "Unfortunately, my experience didn't go well. Better staff support and quality control are needed.",
+            "Not satisfied with the visit. Hope management takes feedback seriously and improves the experience."
+          ]
         },
         short: {
-          5: ["Great quality, fair prices, and very helpful staff!", "Excellent shop—highly recommended!"],
-          4: ["Good products and friendly service. Worth visiting.", "Nice variety and smooth shopping experience."],
-          3: ["Decent shop, okay variety and pricing."],
-          2: ["Below expectations. Service needs improvement."],
-          1: ["Not satisfied with the experience today."]
+          5: [
+            "Great quality, fair prices, and helpful staff at {name}!",
+            "Excellent shop—highly recommended!",
+            "Loved shopping at {name}. Five stars!",
+            "Best place around for quality and service!",
+            "Smooth experience and very polite team!"
+          ],
+          4: [
+            "Good products and friendly service. Worth visiting.",
+            "Nice variety and smooth shopping experience at {name}.",
+            "Very good quality and fair pricing.",
+            "Pleasant visit—would shop here again."
+          ],
+          3: [
+            "Decent shop, okay variety and pricing.",
+            "Average experience, met basic expectations.",
+            "Okay for quick shopping."
+          ],
+          2: [
+            "Below expectations. Service needs improvement.",
+            "Limited options and slow assistance today.",
+            "Could be much better."
+          ],
+          1: [
+            "Not satisfied with the experience today.",
+            "Needs major improvement in service.",
+            "Disappointing visit overall."
+          ]
         }
       },
       cafe: {
         detailed: {
           5: [
-            "Amazing taste, fresh ingredients, and a warm, welcoming atmosphere! The staff are attentive and service is quick. Definitely a must-visit spot.",
-            "Loved everything we ordered—delicious flavors, generous portions, and very clean seating. Great value for money.",
-            "Fantastic dining experience! Polite team, prompt service, and consistently tasty food."
+            "Amazing taste, fresh ingredients, and a warm atmosphere at {name}! The staff are attentive and service is quick. Definitely a must-visit spot.",
+            "Loved everything we ordered at {name}—delicious flavors, generous portions, and very clean seating. Great value for money.",
+            "Fantastic dining experience! Polite team, prompt service, and consistently tasty food. Will be coming back very soon!",
+            "One of the best spots in town for good food and a relaxing vibe. {name} never disappoints!",
+            "Great hospitality, neat presentation, and wonderful taste. Highly recommend {name} to anyone looking for a nice outing."
           ],
           4: [
-            "Really good food and a pleasant ambience. Staff were courteous and service was prompt.",
-            "Tasty menu options and neat presentation. A minor wait, but the quality made up for it."
+            "Really good food and a pleasant ambience at {name}. Staff were courteous and service was prompt.",
+            "Tasty menu options and neat presentation. A minor wait, but the quality made up for it.",
+            "Enjoyed my visit with friends. Clean seating, good flavors, and reasonable pricing.",
+            "Very nice cafe overall. Friendly team and fresh dishes—worth visiting again."
           ],
-          3: ["Decent food and comfortable seating. Works well for a quick casual stop."],
-          2: ["Expected better flavor and quicker service. Hope the kitchen consistency improves."],
-          1: ["Disappointed with the food quality and service today. Needs better attention to detail."]
+          3: [
+            "Decent food and comfortable seating. Works well for a quick casual stop.",
+            "Okay experience at {name}. Taste was fine, though service speed and ambience could be improved.",
+            "Average visit—nothing bad, with some room to improve consistency."
+          ],
+          2: [
+            "Expected better flavor and quicker service at {name}. Hope the kitchen consistency improves.",
+            "Below average visit today. Order took longer than expected and the food was just okay.",
+            "Not fully satisfied with the taste and service speed this time."
+          ],
+          1: [
+            "Disappointed with the food quality and service at {name} today. Needs better attention to detail.",
+            "Very slow service and food didn't match expectations. Hope they improve soon.",
+            "Unfortunately, not a good dining experience today."
+          ]
         },
         short: {
-          5: ["Delicious food, great vibe, and quick service!", "Loved the taste and hospitality—must visit!"],
-          4: ["Good food and nice ambience. Would visit again.", "Tasty dishes and polite staff."],
-          3: ["Okay food, good for a quick stop."],
-          2: ["Food and service could be better."],
-          1: ["Not satisfied with the food or service."]
+          5: [
+            "Delicious food, great vibe, and quick service at {name}!",
+            "Loved the taste and hospitality—must visit!",
+            "Amazing flavors and clean seating. Five stars!",
+            "Fresh food and super friendly staff!",
+            "Best spot around to relax and eat well!"
+          ],
+          4: [
+            "Good food and nice ambience. Would visit again.",
+            "Tasty dishes and polite staff at {name}.",
+            "Pleasant atmosphere and fair prices.",
+            "Very good overall—minor wait but worth it."
+          ],
+          3: [
+            "Okay food, good for a quick stop.",
+            "Decent taste and seating.",
+            "Average experience overall."
+          ],
+          2: [
+            "Food and service could be better.",
+            "Slow order service today.",
+            "Below expectations."
+          ],
+          1: [
+            "Not satisfied with the food or service.",
+            "Disappointing experience today.",
+            "Needs major improvement."
+          ]
         }
       },
       service: {
         detailed: {
           5: [
-            "Truly professional, transparent, and timely service. The team handled everything smoothly and explained every step clearly. Highly recommend!",
-            "Outstanding experience! Polite staff, quick turnaround, and genuine care for customer satisfaction.",
-            "Reliable and hassle-free process from start to finish. Very impressed with the professionalism."
+            "Truly professional, transparent, and timely service at {name}. The team handled everything smoothly and explained every step clearly. Highly recommend!",
+            "Outstanding experience! Polite staff, quick turnaround, and genuine care for customer satisfaction at {name}.",
+            "Reliable and hassle-free process from start to finish. Very impressed with the professionalism at {name}.",
+            "Skilled team and great communication throughout. {name} delivers exactly what they promise."
           ],
-          4: ["Very good service overall. Professional staff and smooth coordination. Would happily recommend them."],
-          3: ["Satisfactory service overall. The work got done as promised, though turnaround time can be improved."],
-          2: ["Service was slower than expected and communication could have been clearer."],
-          1: ["Unsatisfactory service experience. Better professionalism, timeliness, and support are needed."]
+          4: [
+            "Very good service overall at {name}. Professional staff and smooth coordination. Would happily recommend them.",
+            "Reliable and polite team. Everything was handled well with just a minor delay in scheduling.",
+            "Satisfied with the support and clarity provided. Good experience overall."
+          ],
+          3: [
+            "Satisfactory service overall. The work got done as promised, though turnaround time at {name} can be improved.",
+            "Decent experience—met basic expectations with some room for faster follow-up.",
+            "Average service speed, though the team was polite."
+          ],
+          2: [
+            "Service at {name} was slower than expected and communication could have been clearer.",
+            "Expected smoother coordination and quicker updates during this visit."
+          ],
+          1: [
+            "Unsatisfactory service experience at {name}. Better professionalism, timeliness, and support are needed.",
+            "Disappointed with the responsiveness today. Significant improvement needed."
+          ]
         },
         short: {
-          5: ["Very professional, quick, and reliable service!", "Smooth process and polite team—highly recommended!"],
-          4: ["Good service and helpful staff.", "Reliable and smooth experience overall."],
-          3: ["Decent service, turnaround could be faster."],
-          2: ["Slower than expected. Needs better coordination."],
-          1: ["Unsatisfactory service experience."]
+          5: [
+            "Very professional, quick, and reliable service at {name}!",
+            "Smooth process and polite team—highly recommended!",
+            "Trustworthy service and great communication!"
+          ],
+          4: [
+            "Good service and helpful staff at {name}.",
+            "Reliable and smooth experience overall.",
+            "Polite team and solid support."
+          ],
+          3: [
+            "Decent service, turnaround could be faster.",
+            "Okay experience overall."
+          ],
+          2: [
+            "Slower than expected. Needs better coordination.",
+            "Communication could be clearer."
+          ],
+          1: [
+            "Unsatisfactory service experience.",
+            "Needs major improvement in support."
+          ]
         }
       },
       health: {
         detailed: {
           5: [
-            "Very clean, well-managed, and compassionate care. The staff listened patiently, explained everything clearly, and made the entire visit comfortable. Highly recommended.",
-            "Prompt attention, professional doctors and staff, and hygienic surroundings. Truly trustworthy care for patients and families."
+            "Very clean, well-managed, and compassionate care at {name}. The staff listened patiently, explained everything clearly, and made the visit comfortable. Highly recommended.",
+            "Prompt attention, professional doctors and staff, and hygienic surroundings at {name}. Truly trustworthy care for patients and families.",
+            "Felt well taken care of at {name}. Organized process, courteous team, and genuine concern for patient wellbeing."
           ],
-          4: ["Good medical care and courteous staff. Clean facility, just a slight wait during busy hours."],
-          3: ["Satisfactory visit overall. Staff were polite, though waiting time and coordination could be smoother."],
-          2: ["The wait was longer than expected and communication regarding appointments needs improvement."],
-          1: ["Disappointed with the overall management and responsiveness during my visit."]
+          4: [
+            "Good medical care and courteous staff at {name}. Clean facility, just a slight wait during busy hours.",
+            "Professional attention and hygienic setup. Very satisfied with the visit overall."
+          ],
+          3: [
+            "Satisfactory visit overall. Staff were polite, though waiting time and coordination at {name} could be smoother.",
+            "Decent care, with some room to reduce queue time."
+          ],
+          2: [
+            "The wait at {name} was longer than expected and communication regarding appointments needs improvement.",
+            "Below expectations in terms of scheduling and responsiveness."
+          ],
+          1: [
+            "Disappointed with the overall management and responsiveness during my visit to {name}.",
+            "Needs significant improvement in patient coordination."
+          ]
         },
         short: {
-          5: ["Clean, caring, and very professional service!", "Prompt attention and polite staff—highly recommended!"],
-          4: ["Good care and hygienic facility.", "Courteous staff and smooth visit."],
-          3: ["Decent visit, minor waiting time."],
-          2: ["Long wait and needs better coordination."],
-          1: ["Not satisfied with the experience."]
+          5: [
+            "Clean, caring, and very professional service at {name}!",
+            "Prompt attention and polite staff—highly recommended!",
+            "Hygienic facility and trustworthy care!"
+          ],
+          4: [
+            "Good care and hygienic facility at {name}.",
+            "Courteous staff and smooth visit."
+          ],
+          3: [
+            "Decent visit, minor waiting time.",
+            "Satisfactory care overall."
+          ],
+          2: [
+            "Long wait and needs better coordination.",
+            "Appointment timing needs improvement."
+          ],
+          1: [
+            "Not satisfied with the experience.",
+            "Management needs improvement."
+          ]
         }
       },
       beauty: {
         detailed: {
           5: [
-            "Loved the experience! Clean, hygienic setup, skilled staff, and great attention to detail. I felt very comfortable and left completely satisfied.",
-            "Fantastic ambiance and very professional team. They listen carefully to what you want and deliver great results every time."
+            "Loved the experience at {name}! Clean, hygienic setup, skilled staff, and great attention to detail. Left completely satisfied.",
+            "Fantastic ambiance and very professional team. They listen carefully to what you want and deliver great results every time.",
+            "Relaxing atmosphere, polite staff, and top-notch hygiene at {name}. Easily my go-to place now!"
           ],
-          4: ["Very good service and polite staff. Clean environment and reasonable pricing."],
-          3: ["Decent service overall. Results were okay, though appointment timing could be improved."],
-          2: ["Expected better attention to detail and smoother service during my visit."],
-          1: ["Not satisfied with the service quality today. Needs improvement."]
+          4: [
+            "Very good service and polite staff at {name}. Clean environment and reasonable pricing.",
+            "Really happy with the results. Neat setup and friendly team."
+          ],
+          3: [
+            "Decent service overall. Results were okay, though appointment timing could be improved.",
+            "Average experience—clean place, slight wait time."
+          ],
+          2: [
+            "Expected better attention to detail and smoother service during my visit to {name}.",
+            "Below expectations today. Hoping for better consistency next time."
+          ],
+          1: [
+            "Not satisfied with the service quality at {name} today. Needs improvement.",
+            "Disappointing experience—better professionalism needed."
+          ]
         },
         short: {
-          5: ["Clean, skilled staff, and great results!", "Wonderful experience—will visit again!"],
-          4: ["Good service and hygienic setup.", "Polite staff and nice ambiance."],
-          3: ["Okay service, timing could be better."],
-          2: ["Below expectations today."],
-          1: ["Not satisfied with the service."]
+          5: [
+            "Clean, skilled staff, and great results at {name}!",
+            "Wonderful experience—will visit again!",
+            "Great ambiance and super hygienic!"
+          ],
+          4: [
+            "Good service and hygienic setup.",
+            "Polite staff and nice ambiance at {name}."
+          ],
+          3: [
+            "Okay service, timing could be better.",
+            "Decent visit overall."
+          ],
+          2: [
+            "Below expectations today.",
+            "Service could be more attentive."
+          ],
+          1: [
+            "Not satisfied with the service.",
+            "Needs improvement."
+          ]
         }
       },
       auto: {
         detailed: {
           5: [
-            "Honest pricing, skilled technicians, and very timely delivery. They explained the work clearly and returned the vehicle in great condition. Highly recommended!",
-            "Smooth and transparent experience from start to finish. Polite staff and reliable workmanship."
+            "Honest pricing, skilled technicians, and very timely delivery at {name}. They explained the work clearly and returned the vehicle in great condition. Highly recommended!",
+            "Smooth and transparent experience from start to finish at {name}. Polite staff and reliable workmanship.",
+            "Great service quality and genuine parts. Really satisfied with how {name} handled everything."
           ],
-          4: ["Good service and knowledgeable team. Fair pricing with a minor delay in delivery."],
-          3: ["Decent service overall. The basic work was done properly, though turnaround time could be quicker."],
-          2: ["Work took longer than promised and communication could be clearer."],
-          1: ["Not satisfied with the service quality or transparency. Needs improvement."]
+          4: [
+            "Good service and knowledgeable team at {name}. Fair pricing with a minor delay in delivery.",
+            "Reliable work and polite staff. Would visit again for regular maintenance."
+          ],
+          3: [
+            "Decent service overall. The basic work was done properly, though turnaround time could be quicker.",
+            "Average experience at {name}—pricing was fair, waiting time was a bit long."
+          ],
+          2: [
+            "Work at {name} took longer than promised and communication could be clearer.",
+            "Below expectations in terms of delivery time and updates."
+          ],
+          1: [
+            "Not satisfied with the service quality or transparency at {name}. Needs improvement.",
+            "Disappointing experience—better workmanship and timing needed."
+          ]
         },
         short: {
-          5: ["Honest pricing, skilled team, and timely delivery!", "Reliable workmanship—highly recommended!"],
-          4: ["Good service and knowledgeable staff.", "Fair pricing and smooth experience."],
-          3: ["Decent work, delivery could be faster."],
-          2: ["Took longer than expected."],
-          1: ["Unsatisfactory service experience."]
+          5: [
+            "Honest pricing, skilled team, and timely delivery at {name}!",
+            "Reliable workmanship—highly recommended!",
+            "Great service and transparent pricing!"
+          ],
+          4: [
+            "Good service and knowledgeable staff.",
+            "Fair pricing and smooth experience at {name}."
+          ],
+          3: [
+            "Decent work, delivery could be faster.",
+            "Okay service overall."
+          ],
+          2: [
+            "Took longer than expected.",
+            "Updates could be clearer."
+          ],
+          1: [
+            "Unsatisfactory service experience.",
+            "Needs improvement."
+          ]
         }
       },
       education: {
         detailed: {
           5: [
-            "Supportive faculty, strong focus on fundamentals, and a very positive learning environment. A great place for students to grow with confidence.",
-            "Well-organized institution with dedicated teachers and clear guidance. Truly appreciates student development and discipline."
+            "Supportive faculty, strong focus on fundamentals, and a very positive learning environment at {name}. A great place for students to grow with confidence.",
+            "Well-organized institution with dedicated teachers and clear guidance. {name} truly supports student development and discipline.",
+            "Great atmosphere for learning. Helpful mentors and structured guidance make {name} stand out."
           ],
-          4: ["Good teaching quality and helpful staff. Positive atmosphere for learning."],
-          3: ["Decent institute overall. Teaching is fine, though administrative communication could be faster."],
-          2: ["Expected better guidance and more timely updates for students and parents."],
-          1: ["Needs significant improvement in coordination and student support."]
+          4: [
+            "Good teaching quality and helpful staff at {name}. Positive atmosphere for learning.",
+            "Solid faculty and supportive environment. Satisfied overall."
+          ],
+          3: [
+            "Decent institute overall. Teaching is fine, though administrative communication could be faster.",
+            "Average experience—good potential with better scheduling."
+          ],
+          2: [
+            "Expected better guidance and more timely updates for students and parents at {name}.",
+            "Communication and coordination need noticeable improvement."
+          ],
+          1: [
+            "Needs significant improvement in coordination and student support at {name}.",
+            "Not satisfied with the overall management and guidance."
+          ]
         },
         short: {
-          5: ["Supportive teachers and great learning environment!", "Well-organized and dedicated faculty!"],
-          4: ["Good teaching and positive atmosphere.", "Helpful staff and solid guidance."],
-          3: ["Decent overall, communication can improve."],
-          2: ["Needs better coordination and guidance."],
-          1: ["Not satisfied with the overall support."]
+          5: [
+            "Supportive teachers and great learning environment at {name}!",
+            "Well-organized and dedicated faculty!",
+            "Excellent place for students to learn!"
+          ],
+          4: [
+            "Good teaching and positive atmosphere.",
+            "Helpful staff and solid guidance at {name}."
+          ],
+          3: [
+            "Decent overall, communication can improve.",
+            "Satisfactory institute."
+          ],
+          2: [
+            "Needs better coordination and guidance.",
+            "Updates could be faster."
+          ],
+          1: [
+            "Not satisfied with the overall support.",
+            "Needs major improvement."
+          ]
         }
       },
       place: {
         detailed: {
           5: [
-            "A beautifully maintained and deeply inspiring landmark. The surroundings are clean, peaceful, and welcoming—a proud symbol for the local community.",
-            "Well-preserved and thoughtfully cared for. Easy to locate, neat, and offers a calm atmosphere for visitors of all ages."
+            "A beautifully maintained and deeply inspiring landmark. The surroundings at {name} are clean, peaceful, and welcoming—a proud symbol for the local community.",
+            "Well-preserved and thoughtfully cared for. {name} is easy to locate, neat, and offers a calm atmosphere for visitors of all ages.",
+            "Great local landmark with respectful upkeep and clean premises. Always a meaningful and pleasant place to stop by."
           ],
-          4: ["Nice, clean, and respected landmark with easy access. Good spot to visit and appreciate local heritage."],
-          3: ["Meaningful landmark worth visiting, though the surrounding area could benefit from more regular cleaning."],
-          2: ["An important landmark for the community, but cleanliness and maintenance around the site currently need attention."],
-          1: ["The surroundings are not being properly maintained right now. Regular cleaning and better care are needed."]
+          4: [
+            "Nice, clean, and respected landmark with easy access. {name} is a good spot to visit and appreciate local heritage.",
+            "Well-maintained place with pleasant surroundings. A few more seating or lighting upgrades would make it even better."
+          ],
+          3: [
+            "Meaningful landmark worth visiting, though the surrounding area at {name} could benefit from more regular cleaning.",
+            "Decent place overall. Better lighting, signage, or shade nearby would significantly improve the visitor experience."
+          ],
+          2: [
+            "An important landmark for the community, but cleanliness and maintenance around {name} currently need attention.",
+            "Needs better upkeep and lighting so visitors can appreciate this place properly."
+          ],
+          1: [
+            "The surroundings at {name} are not being properly maintained right now. Regular cleaning and better care are needed.",
+            "Urgent maintenance and cleaning required in this area."
+          ]
         },
         short: {
-          5: ["Clean, peaceful, and well-maintained landmark!", "Inspiring local spot—definitely worth visiting!"],
-          4: ["Nice, clean place and easy to locate.", "Well-kept landmark with calm surroundings."],
-          3: ["Good landmark, needs more regular cleaning."],
-          2: ["Important spot, needs better maintenance."],
-          1: ["Surrounding area needs urgent cleaning."]
+          5: [
+            "Clean, peaceful, and well-maintained landmark!",
+            "Inspiring local spot at {name}—worth visiting!",
+            "Proud and neatly kept community landmark!"
+          ],
+          4: [
+            "Nice, clean place and easy to locate.",
+            "Well-kept landmark with calm surroundings."
+          ],
+          3: [
+            "Good landmark, needs more regular cleaning.",
+            "Decent place, could use better lighting."
+          ],
+          2: [
+            "Important spot, needs better maintenance.",
+            "Cleanliness needs attention."
+          ],
+          1: [
+            "Surrounding area needs urgent cleaning.",
+            "Needs proper care and upkeep."
+          ]
         }
       }
     };
 
-    const LABELS = {
-      1: "Needs Attention",
-      2: "Fair",
-      3: "Okay",
-      4: "Good",
-      5: "Excellent!"
-    };
+    const LABELS = { 1: "Needs Attention", 2: "Fair", 3: "Okay", 4: "Good", 5: "Excellent!" };
 
     if (params.get("setup") === "1") {
       document.getElementById("mainCard").classList.add("setup-card-wide");
@@ -686,6 +1108,7 @@
       const logoFileInput = document.getElementById("logoFileInput");
       const uploadPreview = document.getElementById("uploadPreview");
       const uploadLabel = document.getElementById("uploadLabel");
+      const standeeCard = document.getElementById("standeeCard");
       const standeeLogo = document.getElementById("standeeLogo");
       const genQrBtn = document.getElementById("genQrBtn");
       const posterWrap = document.getElementById("posterWrap");
@@ -694,6 +1117,26 @@
       const copyLinkBtn = document.getElementById("copyLinkBtn");
 
       let tempLogoDataUrl = "";
+      let selectedTheme = "friendly";
+
+      document.querySelectorAll(".theme-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".theme-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          selectedTheme = chip.dataset.theme;
+          applyTheme(selectedTheme);
+        });
+      });
+
+      function applyTheme(theme) {
+        const copy = POSTER_COPY[theme] || POSTER_COPY.friendly;
+        standeeCard.className = `standee-card theme-${theme}`;
+        document.getElementById("standeeKicker").textContent = copy.kicker;
+        document.getElementById("standeeHeadline").textContent = copy.headline;
+        document.getElementById("standeeSub").textContent = copy.sub;
+        document.getElementById("standeeCta").textContent = copy.cta;
+        document.getElementById("standeeFooter").textContent = copy.footer;
+      }
 
       function detectCategory(text) {
         const t = text.toLowerCase();
@@ -754,6 +1197,7 @@
         const baseUrl = window.location.origin + window.location.pathname;
         const finalUrl = `${baseUrl}?name=${encodeURIComponent(name)}&url=${encodeURIComponent(url)}&type=${encodeURIComponent(type)}`;
 
+        applyTheme(selectedTheme);
         document.getElementById("standeeName").textContent = name;
         if (tempLogoDataUrl) {
           standeeLogo.src = tempLogoDataUrl;
@@ -794,10 +1238,23 @@
 
       let currentRating = 0;
       let reviewMode = "detailed";
+      let reviewIndex = 0;
 
-      function pickRandomReview(rating) {
-        const list = TEMPLATES[category][reviewMode][rating] || [];
-        return list[Math.floor(Math.random() * list.length)] || "";
+      function getReviewList(rating) {
+        const catData = TEMPLATES[category] || TEMPLATES.shop;
+        const modeData = catData[reviewMode] || catData.detailed;
+        return modeData[rating] || [];
+      }
+
+      function getNextReview(rating, advance = false) {
+        const list = getReviewList(rating);
+        if (!list.length) return "";
+        if (advance) {
+          reviewIndex = (reviewIndex + 1) % list.length;
+        } else {
+          reviewIndex = 0;
+        }
+        return list[reviewIndex].replace(/\{name\}/g, placeName);
       }
 
       function updateStars(rating) {
@@ -811,7 +1268,7 @@
         detailedBtn.classList.toggle("active", mode === "detailed");
         shortBtn.classList.toggle("active", mode === "short");
         if (currentRating) {
-          reviewText.value = pickRandomReview(currentRating);
+          reviewText.value = getNextReview(currentRating, false);
           statusBanner.classList.remove("show");
         }
       }
@@ -830,7 +1287,7 @@
           currentRating = Number(star.dataset.value);
           updateStars(currentRating);
           ratingLabel.textContent = `${currentRating} Star${currentRating > 1 ? "s" : ""} — ${LABELS[currentRating]}`;
-          reviewText.value = pickRandomReview(currentRating);
+          reviewText.value = getNextReview(currentRating, false);
           reviewBox.classList.add("show");
           statusBanner.classList.remove("show");
         });
@@ -838,7 +1295,7 @@
 
       regenBtn.addEventListener("click", () => {
         if (currentRating) {
-          reviewText.value = pickRandomReview(currentRating);
+          reviewText.value = getNextReview(currentRating, true);
           statusBanner.classList.remove("show");
         }
       });
