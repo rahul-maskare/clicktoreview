@@ -1,37 +1,54 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shop Links</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#fbf7f2;color:#2c1e16;padding:18px 14px}
-main{max-width:410px;margin:auto;display:flex;flex-direction:column;gap:12px}
-header{background:#fff6e8;border:3px solid #a9673c;border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
-#logo{font-size:42px}
-.banner{border-radius:18px;padding:22px;color:#fff;background:linear-gradient(110deg,#2d190e,#a9673c);font-size:21px;font-weight:700}
-.card{display:flex;justify-content:space-between;width:100%;background:#fff;border:1px solid #f0e6dc;border-radius:16px;padding:18px;color:inherit;text-decoration:none;font:600 16px system-ui;cursor:pointer}
-dialog{margin:auto;width:92%;max-width:380px;border:0;border-radius:20px;padding:20px;text-align:center}
-dialog::backdrop{background:#1e120c99}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:#f9f5ee;color:#241914;padding:calc(16px + env(safe-area-inset-top)) 14px calc(100px + env(safe-area-inset-bottom))}
+main{max-width:420px;margin:auto;display:flex;flex-direction:column;gap:12px}
+header{background:linear-gradient(135deg,#8c481f,#b86f3f 55%,#d69c6c);border-radius:22px;padding:16px;color:#fff;box-shadow:0 10px 24px #8c481f38}
+.top{display:flex;gap:14px;align-items:center}
+#logo{width:60px;height:60px;border-radius:50%;background:#fff6e8;display:grid;place-items:center;font-size:32px;overflow:hidden;flex:none}
+#logo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:20px}
+#tag{display:inline-block;margin-top:12px;background:#ffffffe0;color:#5c3219;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700}
+.banner{border-radius:20px;min-height:150px;display:flex;align-items:flex-end;padding:16px;color:#fff;font-size:20px;font-weight:800;background:linear-gradient(#190d061a,#190d06d9),var(--photo,none) center/cover,#7c4a2a}
+.card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #e4cbb2;border-radius:18px;padding:13px;background:#fff6ee;color:inherit;text-decoration:none;font-family:inherit;cursor:pointer;transition:transform .14s}
+.card:active,.btn:active,nav>*:active{transform:scale(.96)}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none;background:var(--c)}
+.card div{flex:1}.card b{display:block;font-size:15px}.card small{font-size:11.5px}
+.card em{font:700 11px system-ui;font-style:normal;color:#fff;background:var(--c);border-radius:99px;padding:6px 11px}
+#wa{background:#146c43;color:#fff;text-align:center;border-radius:99px;padding:14px;text-decoration:none;font-weight:700}
+footer{text-align:center;font-size:12px;color:#705c50}
+nav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:420px;margin:auto;display:flex;justify-content:space-around;padding:8px;border-radius:28px;background:#ffffffb8;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid #fff;box-shadow:0 10px 30px #0002}
+nav>*{border:0;background:none;text-align:center;text-decoration:none;color:#241914;font-size:11px;cursor:pointer;transition:transform .14s}
+nav span{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;font-size:23px;margin:0 auto 2px;background:var(--c)}
+dialog{margin:auto auto 0;width:100%;max-width:420px;max-height:88vh;border:0;border-radius:28px 28px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));text-align:center}
+dialog[open]{animation:up .28s ease-out}@keyframes up{from{transform:translateY(100%)}}
+dialog::backdrop{background:#1e120c99;backdrop-filter:blur(4px)}
 #stars button{background:none;border:0;font-size:40px;color:#cbd5e1;cursor:pointer}
 #stars button.on{color:#f59e0b}
 #chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 #chips button{border:1px solid #d6c3b3;background:#fff;border-radius:99px;padding:8px 12px;cursor:pointer}
 #chips button[data-s="1"]{background:#dcfce7;border-color:#15803d}
 #chips button[data-s="2"]{background:#fee2e2;border-color:#b91c1c}
-textarea{width:100%;height:110px;padding:10px;border-radius:12px;border:1px solid #d6c3b3;font:inherit;margin-bottom:8px}
-.btn{width:100%;background:#a9673c;color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;margin-top:6px;cursor:pointer}
+textarea{width:100%;height:100px;padding:10px;border-radius:12px;border:1px solid #d6c3b3;font:16px system-ui;margin-bottom:8px}
+.btn{width:100%;background:#a9673c;color:#fff;border:0;border-radius:14px;padding:13px;font-weight:700;margin-top:6px;cursor:pointer}
 small{color:#706055}
 [hidden]{display:none!important}
 </style></head><body>
 <main>
-<header><div id="logo"></div><div><h1 id="name"></h1><div id="city"></div></div></header>
+<header><div class="top"><div id="logo"></div><div><h1 id="name"></h1><div id="city"></div></div></div><span id="tag"></span></header>
 <div class="banner" id="hello"></div>
-<button class="card" id="revBtn">🏅 Google Review <span>›</span></button>
-<a class="card" id="insta" target="_blank" rel="noopener">📸 Instagram <span>›</span></a>
-<a class="card" id="menu" target="_blank" rel="noopener">📖 Menu <span>›</span></a>
-<button class="card" id="wifiBtn">📶 WiFi Password <span>›</span></button>
-<a class="card" id="map" target="_blank" rel="noopener">📍 Get Direction <span>›</span></a>
+<button class="card" id="revBtn" style="--c:#c58812"><span class="ico">🏅</span><div><b>Google Review</b><small>Share your experience</small></div><em>Rate Us</em></button>
+<a class="card" id="insta" style="--c:#d62479" target="_blank" rel="noopener"><span class="ico">📸</span><div><b>Instagram</b><small>Offers and stories</small></div><em>Follow</em></a>
+<a class="card" id="menu" style="--c:#8e4a23" target="_blank" rel="noopener"><span class="ico">📖</span><div><b>Menu</b><small>See items and prices</small></div><em>View</em></a>
+<button class="card" id="wifiBtn" style="--c:#2678cf"><span class="ico">📶</span><div><b>WiFi Password</b><small>Tap to copy</small></div><em>Connect</em></button>
+<a class="card" id="map" style="--c:#cf3038" target="_blank" rel="noopener"><span class="ico">📍</span><div><b>Get Direction</b><small>Find us on Google Maps</small></div><em>Open</em></a>
+<a id="wa" target="_blank" rel="noopener">Chat on WhatsApp 💬</a>
+<footer id="foot"></footer>
 </main>
-
+<nav id="dock"></nav>
 <dialog id="wifiBox">
 <h3>Free WiFi</h3><p id="wifiText" style="margin:12px 0;white-space:pre-line"></p>
 <button class="btn" id="wifiCopy">Copy password</button>
@@ -119,5 +136,18 @@ $('go').onclick=()=>{
   if(t)copy(t).catch(()=>{$('text').select();document.execCommand('copy')});
   window.open(review,'_blank','noopener');
 };
+const wa=g('wa').replace(/\D/g,'');
+link('wa',wa&&'https://wa.me/'+(wa.length===10?'91'+wa:wa));
+if(web('logo')){const im=new Image();im.alt='';im.onload=()=>$('logo').replaceChildren(im);im.src=web('logo')}
+const TAGS={shop:'Local Store',cafe:'Food & Drinks',service:'Services',health:'Healthcare',beauty:'Salon & Fitness',auto:'Auto Care',education:'Education',place:'Local Landmark'};
+$('tag').textContent=TAGS[type];
+if(type==='cafe')document.body.style.setProperty('--photo',"url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=80')");
+$('foot').textContent='Thank you for visiting! ❤️ '+name;
+[['revBtn','🏅','Review','#f9c846'],['map','📍','Map','#fbd0d3'],['wifiBtn','📶','WiFi','#cde5fb'],['insta','📸','Insta','#f2d3f5'],['wa','💬','Chat','#c9efd8']].forEach(([id,ic,label,c])=>{
+  const src=$(id);if(src.hidden)return;
+  const b=document.createElement('button');b.style.setProperty('--c',c);
+  b.innerHTML='<span>'+ic+'</span>'+label;b.onclick=()=>src.click();$('dock').appendChild(b);
+});
+$('dock').hidden=!$('dock').children.length;
 </script>
 </body></html>

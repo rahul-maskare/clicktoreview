@@ -19,6 +19,8 @@ canvas{width:100%;height:auto;margin-bottom:10px}
 <select id="type">
 <option value="shop">Retail / General Shop</option><option value="cafe">Cafe / Restaurant / Bakery</option><option value="service">Professional Service / Office / Agency</option><option value="health">Hospital / Clinic / Pharmacy / Dental</option><option value="beauty">Salon / Spa / Parlour / Gym</option><option value="auto">Auto / Garage / Showroom / Car Wash</option><option value="education">School / College / Coaching / Academy</option><option value="place">Public Landmark / Statue / Temple</option>
 </select>
+<input id="wa" type="tel" placeholder="WhatsApp number with country code">
+<input id="logo" type="url" placeholder="Logo image link">
 <input id="review" type="url" placeholder="Paste Google review link here" hidden>
 <input id="city" placeholder="City">
 <input id="insta" placeholder="Instagram username">
@@ -88,7 +90,7 @@ function build(){
   const v=i=>$(i).value.trim(), map=v('map'), base=v('base').split(/[?#]/)[0];
   if(!map||!/^https?:/.test(base)){alert('Enter the Google Maps link and your shop page address (starting with https://).');return false}
   const q=new URLSearchParams({name:v('name')||fromUrl(map)||'Our Place',type:v('type'),map:map});
-  ['review','city','menu','wifi','pass'].forEach(i=>{if(v(i))q.set(i,v(i))});
+  ['review','city','menu','wifi','pass','wa','logo'].forEach(i=>{if(v(i))q.set(i,v(i))});
   const ig=v('insta').replace(/^.*instagram\.com\//,'').replace(/^@|[/?].*$/g,'');
   if(ig)q.set('insta',ig);
   link=base+'?'+q;
@@ -97,7 +99,7 @@ function build(){
 }
 $('map').oninput=()=>{const n=fromUrl($('map').value.trim());if(n){$('name').value=n;$('type').value=detectCategory(n)}};
 $('name').oninput=()=>{const n=$('name').value.trim();if(n.length>2)$('type').value=detectCategory(n)};
-['map','name','type','base','review','city','insta','menu','wifi','pass'].forEach(i=>$(i).addEventListener('change',()=>{$('out').hidden=true}));
+['map','name','type','base','review','city','insta','menu','wifi','pass','wa','logo'].forEach(i=>$(i).addEventListener('change',()=>{$('out').hidden=true}));
 $('map').addEventListener('input',()=>{if($('review').value===autoReview)$('review').value=''});
 $('gen').onclick=async()=>{$('gen').disabled=true;$('gen').textContent='Getting review link…';
   const ok=await findReview();
