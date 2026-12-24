@@ -1,9 +1,9 @@
-// Paste your Cloudflare Worker address between the quotes
-const API_URL = 'https://productmate.com/google-review-link-generator';
+// Your Google Apps Script web app
+const API_URL = 'https://script.google.com/macros/s/AKfycbxvgfY2NBqbQM4YlbUDdZC7iIY-oS5LIzfOeq1TUyZo-YJavwvd7o4phY5A_MyhlSOx/exec';
 
 // Turns a Google Maps link into a "write a review" link.
 // 1) Full Maps address: the place ID is worked out right here
-// 2) Short link: your Cloudflare Worker opens it and works out the ID
+// 2) Short link: your Apps Script opens it and works out the ID
 function localReview(u) {
   let d = u; try { d = decodeURIComponent(u); } catch (e) {}
   const m = d.match(/(?:!1s|ftid=)0x([0-9a-f]+):0x([0-9a-f]+)/i);
@@ -19,12 +19,8 @@ async function getReviewLink(mapsUrl) {
   const direct = localReview(mapsUrl);
   if (direct) return direct;
   try {
-    const r = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ maps_url: mapsUrl }),
-      signal: AbortSignal.timeout(12000)
-    });
+    const r = await fetch(API_URL + '?maps=' + encodeURIComponent(mapsUrl),
+      { signal: AbortSignal.timeout(20000) });
     const j = await r.json();
     if (r.ok && /^https:\/\/search\.google\.com\//.test(j.review_url)) return j.review_url;
   } catch (e) { console.warn('Review link API failed:', e); }
