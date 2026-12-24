@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop Links</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#fbf7f2;color:#2c1e16;padding:18px 14px}
+main{max-width:410px;margin:auto;display:flex;flex-direction:column;gap:12px}
+header{background:#fff6e8;border:3px solid #a9673c;border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
+#logo{font-size:42px}
+.banner{border-radius:18px;padding:22px;color:#fff;background:linear-gradient(110deg,#2d190e,#a9673c);font-size:21px;font-weight:700}
+.card{display:flex;justify-content:space-between;width:100%;background:#fff;border:1px solid #f0e6dc;border-radius:16px;padding:18px;color:inherit;text-decoration:none;font:600 16px system-ui;cursor:pointer}
+dialog{margin:auto;width:92%;max-width:380px;border:0;border-radius:20px;padding:20px;text-align:center}
+dialog::backdrop{background:#1e120c99}
+#stars button{background:none;border:0;font-size:40px;color:#cbd5e1;cursor:pointer}
+#stars button.on{color:#f59e0b}
+#chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+#chips button{border:1px solid #d6c3b3;background:#fff;border-radius:99px;padding:8px 12px;cursor:pointer}
+#chips button[data-s="1"]{background:#dcfce7;border-color:#15803d}
+#chips button[data-s="2"]{background:#fee2e2;border-color:#b91c1c}
+textarea{width:100%;height:110px;padding:10px;border-radius:12px;border:1px solid #d6c3b3;font:inherit;margin-bottom:8px}
+.btn{width:100%;background:#a9673c;color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;margin-top:6px;cursor:pointer}
+small{color:#706055}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+<header><div id="logo"></div><div><h1 id="name"></h1><div id="city"></div></div></header>
+<div class="banner" id="hello"></div>
+<button class="card" id="revBtn">🏅 Google Review <span>›</span></button>
+<a class="card" id="insta" target="_blank" rel="noopener">📸 Instagram <span>›</span></a>
+<a class="card" id="menu" target="_blank" rel="noopener">📖 Menu <span>›</span></a>
+<button class="card" id="wifiBtn">📶 WiFi Password <span>›</span></button>
+<a class="card" id="map" target="_blank" rel="noopener">📍 Get Direction <span>›</span></a>
+</main>
+
+<dialog id="wifiBox">
+<h3>Free WiFi</h3><p id="wifiText" style="margin:12px 0;white-space:pre-line"></p>
+<button class="btn" id="wifiCopy">Copy password</button>
+<form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<dialog id="revBox">
+<h3>How was your visit?</h3>
+<div id="stars"></div>
+<small>Tap once for good, twice for not good</small>
+<div id="chips"></div>
+<textarea id="text" placeholder="Add your own words…"></textarea>
+<button class="btn" id="go">Copy &amp; open Google</button>
+<small>On Google: choose your stars, paste, then Post.</small>
+<form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script>
+const p=new URLSearchParams(location.search), $=id=>document.getElementById(id);
+const g=k=>(p.get(k)||'').trim();
+const web=k=>/^https?:\/\//i.test(g(k))?g(k):'';
+const TYPES={
+ shop:['🏪','product quality','price','variety','staff','cleanliness'],
+ cafe:['☕','taste','tea and coffee','snacks','service','waiting time','cleanliness','price','seating'],
+ service:['💼','quality of work','communication','timing','price','staff'],
+ health:['🏥','care','explanation','waiting time','cleanliness','staff'],
+ beauty:['💇','results','hygiene','staff','timing','price','ambience'],
+ auto:['🔧','quality of work','delivery time','price','updates','staff'],
+ education:['🎓','teaching','guidance','communication','facilities','staff'],
+ place:['📍','cleanliness','upkeep','lighting','seating','access','atmosphere']};
+const type=TYPES[g('type')]?g('type'):'shop', [logo,...topics]=TYPES[type];
+const name=g('name')||'Our Shop';
+const hour=new Date().getHours();
+document.title=name;
+$('name').textContent=name;
+$('city').textContent=g('city');
+$('logo').textContent=logo;
+$('hello').textContent=(hour<12?'Good morning':hour<17?'Good afternoon':'Good evening')+'! Welcome to '+name;
+
+const link=(id,url)=>{if(url)$(id).href=url;else $(id).hidden=true};
+link('insta',g('insta')&&'https://instagram.com/'+encodeURIComponent(g('insta')));
+link('menu',web('menu'));
+link('map',web('map'));
+
+const review=web('review')||web('map');
+$('revBtn').hidden=!review;
+$('wifiBtn').hidden=!g('wifi');
+$('wifiText').textContent='Network: '+g('wifi')+'\nPassword: '+g('pass');
+
+function copy(t){
+  return navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject();
+}
+$('wifiBtn').onclick=()=>$('wifiBox').showModal();
+$('wifiCopy').onclick=()=>copy(g('pass')).then(()=>$('wifiCopy').textContent='Copied ✓');
+$('revBtn').onclick=()=>$('revBox').showModal();
+
+for(let i=1;i<=5;i++){
+  const b=document.createElement('button');
+  b.textContent='★';b.setAttribute('aria-label',i+' stars');
+  b.onclick=()=>[...$('stars').children].forEach((s,k)=>s.classList.toggle('on',k<i));
+  $('stars').appendChild(b);
+}
+
+// The draft uses only what the customer selects
+const list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
+let draft='';
+function compose(){
+  const pick=s=>[...$('chips').children].filter(c=>c.dataset.s===s).map(c=>c.textContent);
+  const good=pick('1'), bad=pick('2'), out=[];
+  if(good.length)out.push('I liked the '+list(good)+' at '+name+'.');
+  if(bad.length)out.push('Could be better: '+list(bad)+'.');
+  const own=$('text').value.replace(draft,'').trim();
+  draft=out.join(' ');
+  $('text').value=[draft,own].filter(Boolean).join(' ');
+}
+topics.forEach(t=>{
+  const b=document.createElement('button');
+  b.textContent=t;b.dataset.s='0';
+  b.onclick=()=>{b.dataset.s=(+b.dataset.s+1)%3;compose()};
+  $('chips').appendChild(b);
+});
+
+$('go').onclick=()=>{
+  const t=$('text').value.trim();
+  if(t)copy(t).catch(()=>{$('text').select();document.execCommand('copy')});
+  window.open(review,'_blank','noopener');
+};
+</script>
+</body></html>
