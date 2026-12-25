@@ -38,8 +38,10 @@ small{color:#706055}
 [hidden]{display:none!important}
 .ico img{width:24px;height:24px;filter:brightness(0) invert(1)}
 #wa img{width:20px;height:20px;filter:brightness(0) invert(1);vertical-align:-4px;margin-right:8px}
-.banner.pic{padding:0;min-height:0;display:block;overflow:hidden;background:none}.banner img{display:block;width:100%}
+.banner.pic{padding:0;min-height:0;display:block;overflow:hidden;background:none}.banner img{display:block;width:100%;height:100%;object-fit:cover}
 .power{display:block;text-align:center;font-style:italic;font-size:11px}
+.banner,.banner.pic{height:170px}
+.ico img.full{filter:none;width:30px;height:30px}
 </style></head><body>
 <main>
 <header><div class="top"><div id="logo"></div><div><h1 id="name"></h1><div id="city"></div></div></div><span id="tag"></span></header>
@@ -65,26 +67,19 @@ small{color:#706055}
 <div id="stars"></div>
 <small>Tap once for good, twice for not good</small>
 <div id="chips"></div>
-<textarea id="text" placeholder="Add your own words…"></textarea>
+<textarea id="text" placeholder="Tap a star and your review appears here"></textarea>
+<button class="btn" id="again" style="background:#f1e6da;color:#5c3219">↻ New wording</button>
 <button class="btn" id="go">Copy &amp; open Google</button>
 <small>On Google: choose your stars, paste, then Post.</small>
 <form method="dialog"><button class="btn">Close</button></form>
 </dialog>
 
+<script src="reviews.js?v=1"></script>
 <script>
 const p=new URLSearchParams(location.search), $=id=>document.getElementById(id);
 const g=k=>(p.get(k)||'').trim();
 const web=k=>/^https?:\/\//i.test(g(k))?g(k):'';
-const TYPES={
- shop:['🏪','product quality','price','variety','staff','cleanliness'],
- cafe:['☕','taste','tea and coffee','snacks','service','waiting time','cleanliness','price','seating'],
- service:['💼','quality of work','communication','timing','price','staff'],
- health:['🏥','care','explanation','waiting time','cleanliness','staff'],
- beauty:['💇','results','hygiene','staff','timing','price','ambience'],
- auto:['🔧','quality of work','delivery time','price','updates','staff'],
- education:['🎓','teaching','guidance','communication','facilities','staff'],
- place:['📍','cleanliness','upkeep','lighting','seating','access','atmosphere']};
-const type=TYPES[g('type')]?g('type'):'shop', [logo,...topics]=TYPES[type];
+const type=TYPES[g('type')]?g('type'):'shop', [logo,label,...topics]=TYPES[type];
 const name=g('name')||'Our Shop';
 const hour=new Date().getHours();
 document.title=name;
@@ -110,25 +105,18 @@ $('wifiBtn').onclick=()=>$('wifiBox').showModal();
 $('wifiCopy').onclick=()=>copy(g('pass')).then(()=>$('wifiCopy').textContent='Copied ✓');
 $('revBtn').onclick=()=>$('revBox').showModal();
 
+let stars=0, turn=Math.floor(Math.random()*12);
+function compose(){
+  const pick=v=>[...$('chips').children].filter(c=>c.dataset.s===v).map(c=>c.textContent);
+  $('text').value=makeReview(name,stars,pick('1'),pick('2'),turn);
+}
 for(let i=1;i<=5;i++){
   const b=document.createElement('button');
   b.textContent='★';b.setAttribute('aria-label',i+' stars');
-  b.onclick=()=>[...$('stars').children].forEach((s,k)=>s.classList.toggle('on',k<i));
+  b.onclick=()=>{stars=i;[...$('stars').children].forEach((x,k)=>x.classList.toggle('on',k<i));compose()};
   $('stars').appendChild(b);
 }
-
-// The draft uses only what the customer selects
-const list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
-let draft='';
-function compose(){
-  const pick=s=>[...$('chips').children].filter(c=>c.dataset.s===s).map(c=>c.textContent);
-  const good=pick('1'), bad=pick('2'), out=[];
-  if(good.length)out.push('I liked the '+list(good)+' at '+name+'.');
-  if(bad.length)out.push('Could be better: '+list(bad)+'.');
-  const own=$('text').value.replace(draft,'').trim();
-  draft=out.join(' ');
-  $('text').value=[draft,own].filter(Boolean).join(' ');
-}
+$('again').onclick=()=>{turn++;compose()};
 topics.forEach(t=>{
   const b=document.createElement('button');
   b.textContent=t;b.dataset.s='0';
@@ -142,8 +130,10 @@ $('go').onclick=()=>{
   window.open(review,'_blank','noopener');
 };
 const SI='https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/', MD='https://cdn.jsdelivr.net/npm/@material-design-icons/svg@0.14.13/filled/';
-const ICONS={revBtn:[SI+'google.svg','#4285f4'],insta:[SI+'instagram.svg','linear-gradient(45deg,#f58529,#dd2a7b,#8134af)'],menu:[MD+'menu_book.svg','#8e4a23'],wifiBtn:[MD+'wifi.svg','#2678cf'],map:[SI+'googlemaps.svg','#34a853'],wa:[SI+'whatsapp.svg','#25d366']};
-const img=u=>'<img alt="" src="'+u+'">';
+const ICONS={revBtn:['https://www.gstatic.com/images/branding/product/2x/googleg_48dp.png','#fff'],insta:[SI+'instagram.svg','linear-gradient(45deg,#f58529,#dd2a7b,#8134af)'],menu:[MD+'menu_book.svg','#8e4a23'],wifiBtn:[MD+'wifi.svg','#2678cf'],map:['https://www.gstatic.com/images/branding/product/2x/maps_48dp.png','#fff'],wa:[SI+'whatsapp.svg','#25d366']};
+const img=u=>u.includes('gstatic')
+  ?'<img alt="" class="full" src="'+u+'" onerror="this.onerror=null;this.className=\'\';this.src=\''+SI+(u.includes('maps')?'googlemaps':'google')+'.svg\';this.parentNode.style.background=\'#4285f4\'">'
+  :'<img alt="" src="'+u+'">';
 for(const [id,[u,c]] of Object.entries(ICONS)){
   if(id==='wa'){$(id).insertAdjacentHTML('afterbegin',img(u));continue}
   const box=$(id).querySelector('.ico');box.innerHTML=img(u);box.style.background=c;
@@ -156,8 +146,7 @@ if(pic){const im=new Image();im.alt='Welcome to '+name;im.onload=()=>{$('hello')
 const wa=g('wa').replace(/\D/g,'');
 link('wa',wa&&'https://wa.me/'+(wa.length===10?'91'+wa:wa));
 if(web('logo')){const im=new Image();im.alt='';im.onload=()=>$('logo').replaceChildren(im);im.src=web('logo')}
-const TAGS={shop:'Local Store',cafe:'Food & Drinks',service:'Services',health:'Healthcare',beauty:'Salon & Fitness',auto:'Auto Care',education:'Education',place:'Local Landmark'};
-$('tag').textContent=TAGS[type];
+$('tag').textContent=label;
 if(type==='cafe')document.body.style.setProperty('--photo',"url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=80')");
 $('foot').textContent='Thank you for visiting! ❤️ '+name;
 [['revBtn','🏅','Review','#f9c846'],['map','📍','Map','#fbd0d3'],['wifiBtn','📶','WiFi','#cde5fb'],['insta','📸','Insta','#f2d3f5'],['wa','💬','Chat','#c9efd8']].forEach(([id,ic,label,c])=>{

@@ -17,8 +17,7 @@ canvas{width:100%;height:auto;margin-bottom:10px}
 <input id="map" type="url" placeholder="Google Maps link *">
 <input id="name" placeholder="Shop / place name">
 <select id="type">
-<option value="shop">Retail / General Shop</option><option value="cafe">Cafe / Restaurant / Bakery</option><option value="service">Professional Service / Office / Agency</option><option value="health">Hospital / Clinic / Pharmacy / Dental</option><option value="beauty">Salon / Spa / Parlour / Gym</option><option value="auto">Auto / Garage / Showroom / Car Wash</option><option value="education">School / College / Coaching / Academy</option><option value="place">Public Landmark / Statue / Temple</option>
-</select>
+<option value="shop">General Store</option><option value="cafe">Cafe & Restaurant</option><option value="sweets">Bakery & Sweets</option><option value="grocery">Grocery</option><option value="clothing">Clothing & Footwear</option><option value="electronics">Mobile & Electronics</option><option value="service">Services</option><option value="health">Clinic & Medical</option><option value="beauty">Salon & Fitness</option><option value="auto">Auto & Garage</option><option value="education">Education</option><option value="place">Public Place</option></select>
 <input id="wa" type="tel" placeholder="WhatsApp number with country code">
 <input id="logo" type="url" placeholder="Logo image link">
 <input id="banner" type="url" placeholder="Banner poster link (public Google Drive)">
@@ -43,6 +42,10 @@ const T=[{"n": "Friendly", "x": 535, "y": 433, "s": 388, "src": "data:image/jpeg
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');
 let cur=0, link='';
 function detectCategory(x){const t=x.toLowerCase();
+if(/sweet|mithai|bakery|bakers|cake/.test(t))return 'sweets';
+if(/grocery|kirana|super ?market|provision|mart\b/.test(t))return 'grocery';
+if(/cloth|fashion|garment|saree|textile|footwear|shoes|boutique/.test(t))return 'clothing';
+if(/mobile|electronic|computer|appliance/.test(t))return 'electronics';
 if(/cafe|coffee|restaurant|bakery|hotel|dhaba|pizza|burger|tea|sweets|food|kitchen|biryani|bistro/.test(t))return 'cafe';
 if(/hospital|clinic|dental|pharmacy|medical|chemist|lab|diagnostic|doctor|nursing|health/.test(t))return 'health';
 if(/salon|spa|parlour|barber|beauty|makeup|gym|fitness|yoga|wellness/.test(t))return 'beauty';
