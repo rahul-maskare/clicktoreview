@@ -14,18 +14,16 @@ function localReview(u) {
   return 'https://search.google.com/local/writereview?placeid=' + id;
 }
 
-// Returns { url, name, error }
+// Returns { url, name, city, error }
 async function getReviewLink(mapsUrl) {
-  const direct = localReview(mapsUrl);
-  if (direct) return { url: direct, name: '' };
+  let error = 'Could not reach your Apps Script. Deploy a new version with access set to "Anyone".';
   try {
     const r = await fetch(API_URL + '?url=' + encodeURIComponent(mapsUrl),
       { signal: AbortSignal.timeout(20000) });
     const j = await r.json();
-    if (j.ok && /^https:\/\/(search\.google\.com|g\.page)\//i.test(j.reviewUrl)) return { url: j.reviewUrl, name: j.name || '' };
-    return { url: '', error: j.error || 'The tool returned no review link.' };
-  } catch (e) {
-    console.warn('Review link tool failed:', e);
-    return { url: '', error: 'Could not reach your Apps Script. Check that access is set to "Anyone".' };
-  }
+    if (j.ok && /^https:\/\/(search\.google\.com|g\.page)\//i.test(j.reviewUrl))
+      return { url: j.reviewUrl, name: j.name || '', city: j.city || '' };
+    error = j.error || error;
+  } catch (e) { console.warn('Review link tool failed:', e); }
+  return { url: localReview(mapsUrl), name: '', city: '', error };
 }

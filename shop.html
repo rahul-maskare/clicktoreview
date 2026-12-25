@@ -36,6 +36,10 @@ textarea{width:100%;height:100px;padding:10px;border-radius:12px;border:1px soli
 .btn{width:100%;background:#a9673c;color:#fff;border:0;border-radius:14px;padding:13px;font-weight:700;margin-top:6px;cursor:pointer}
 small{color:#706055}
 [hidden]{display:none!important}
+.ico img{width:24px;height:24px;filter:brightness(0) invert(1)}
+#wa img{width:20px;height:20px;filter:brightness(0) invert(1);vertical-align:-4px;margin-right:8px}
+.banner.pic{padding:0;min-height:0;display:block;overflow:hidden;background:none}.banner img{display:block;width:100%}
+.power{display:block;text-align:center;font-style:italic;font-size:11px}
 </style></head><body>
 <main>
 <header><div class="top"><div id="logo"></div><div><h1 id="name"></h1><div id="city"></div></div></div><span id="tag"></span></header>
@@ -47,6 +51,7 @@ small{color:#706055}
 <a class="card" id="map" style="--c:#cf3038" target="_blank" rel="noopener"><span class="ico">📍</span><div><b>Get Direction</b><small>Find us on Google Maps</small></div><em>Open</em></a>
 <a id="wa" target="_blank" rel="noopener">Chat on WhatsApp 💬</a>
 <footer id="foot"></footer>
+<small class="power">Powered by Sec2Tech</small>
 </main>
 <nav id="dock"></nav>
 <dialog id="wifiBox">
@@ -136,6 +141,18 @@ $('go').onclick=()=>{
   if(t)copy(t).catch(()=>{$('text').select();document.execCommand('copy')});
   window.open(review,'_blank','noopener');
 };
+const SI='https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/', MD='https://cdn.jsdelivr.net/npm/@material-design-icons/svg@0.14.13/filled/';
+const ICONS={revBtn:[SI+'google.svg','#4285f4'],insta:[SI+'instagram.svg','linear-gradient(45deg,#f58529,#dd2a7b,#8134af)'],menu:[MD+'menu_book.svg','#8e4a23'],wifiBtn:[MD+'wifi.svg','#2678cf'],map:[SI+'googlemaps.svg','#34a853'],wa:[SI+'whatsapp.svg','#25d366']};
+const img=u=>'<img alt="" src="'+u+'">';
+for(const [id,[u,c]] of Object.entries(ICONS)){
+  if(id==='wa'){$(id).insertAdjacentHTML('afterbegin',img(u));continue}
+  const box=$(id).querySelector('.ico');box.innerHTML=img(u);box.style.background=c;
+}
+// public Google Drive links are turned into direct image links
+let pic=web('banner');
+const drive=pic.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]+)/);
+if(drive)pic='https://drive.google.com/thumbnail?id='+drive[1]+'&sz=w1200';
+if(pic){const im=new Image();im.alt='Welcome to '+name;im.onload=()=>{$('hello').replaceChildren(im);$('hello').classList.add('pic')};im.src=pic}
 const wa=g('wa').replace(/\D/g,'');
 link('wa',wa&&'https://wa.me/'+(wa.length===10?'91'+wa:wa));
 if(web('logo')){const im=new Image();im.alt='';im.onload=()=>$('logo').replaceChildren(im);im.src=web('logo')}
@@ -145,8 +162,8 @@ if(type==='cafe')document.body.style.setProperty('--photo',"url('https://images.
 $('foot').textContent='Thank you for visiting! ❤️ '+name;
 [['revBtn','🏅','Review','#f9c846'],['map','📍','Map','#fbd0d3'],['wifiBtn','📶','WiFi','#cde5fb'],['insta','📸','Insta','#f2d3f5'],['wa','💬','Chat','#c9efd8']].forEach(([id,ic,label,c])=>{
   const src=$(id);if(src.hidden)return;
-  const b=document.createElement('button');b.style.setProperty('--c',c);
-  b.innerHTML='<span>'+ic+'</span>'+label;b.onclick=()=>src.click();$('dock').appendChild(b);
+  const b=document.createElement('button');b.style.setProperty('--c',ICONS[id][1]);
+  b.innerHTML='<span class="ico">'+img(ICONS[id][0])+'</span>'+label;b.onclick=()=>src.click();$('dock').appendChild(b);
 });
 $('dock').hidden=!$('dock').children.length;
 </script>
