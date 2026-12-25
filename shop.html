@@ -42,6 +42,7 @@ small{color:#706055}
 .power{display:block;text-align:center;font-style:italic;font-size:11px}
 .banner,.banner.pic{height:170px}
 .ico img.full{filter:none;width:30px;height:30px}
+#city{font-size:12px;line-height:1.35;opacity:.92;margin-top:3px}
 </style></head><body>
 <main>
 <header><div class="top"><div id="logo"></div><div><h1 id="name"></h1><div id="city"></div></div></div><span id="tag"></span></header>
@@ -84,7 +85,7 @@ const name=g('name')||'Our Shop';
 const hour=new Date().getHours();
 document.title=name;
 $('name').textContent=name;
-$('city').textContent=g('city');
+$('city').textContent=g('address')||g('city'); // 'city' keeps old QR codes working
 $('logo').textContent=logo;
 $('hello').textContent=(hour<12?'Good morning':hour<17?'Good afternoon':'Good evening')+'! Welcome to '+name;
 

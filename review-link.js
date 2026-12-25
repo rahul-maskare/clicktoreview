@@ -14,7 +14,7 @@ function localReview(u) {
   return 'https://search.google.com/local/writereview?placeid=' + id;
 }
 
-// Returns { url, name, city, error }
+// Returns { url, name, address, error }
 async function getReviewLink(mapsUrl) {
   let error = 'Could not reach your Apps Script. Deploy a new version with access set to "Anyone".';
   try {
@@ -22,8 +22,8 @@ async function getReviewLink(mapsUrl) {
       { signal: AbortSignal.timeout(20000) });
     const j = await r.json();
     if (j.ok && /^https:\/\/(search\.google\.com|g\.page)\//i.test(j.reviewUrl))
-      return { url: j.reviewUrl, name: j.name || '', city: j.city || '' };
+      return { url: j.reviewUrl, name: j.name || '', address: j.address || '' };
     error = j.error || error;
   } catch (e) { console.warn('Review link tool failed:', e); }
-  return { url: localReview(mapsUrl), name: '', city: '', error };
+  return { url: localReview(mapsUrl), name: '', address: '', error };
 }
